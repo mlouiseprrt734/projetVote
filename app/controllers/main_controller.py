@@ -1,4 +1,5 @@
 from flask import jsonify, render_template
+from app.models.organisation_model import Scrutin
 
 def loginpage():
     return render_template("pages/loginpage.html")
@@ -13,7 +14,8 @@ def navigation():
     return render_template("pages/navigation.html")
 
 def ballotpage():
-    return render_template("pages/ballotpage.html")
+    scrutins = Scrutin.query.order_by(Scrutin.dateouverture).all()
+    return render_template("pages/ballotpage.html", scrutins=scrutins)
 
 def resultspage():
     return render_template("pages/resultspage.html")
@@ -32,6 +34,7 @@ def parametrescrutin():
 
 def RGPDpage():
     return render_template("pages/RGPDpage.html")
+
 def presence_control():
     return render_template("pages/presence_control.html")
 

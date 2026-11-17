@@ -31,43 +31,27 @@
             <section id="scrutin-selection" class="ballot-view">
 
                 <h2>Scrutins disponibles</h2>
-                <p>Choisissez un scrutin pour accéder au vote.</p>
+                    {% if scrutins %}
+                        <p>Choisissez un scrutin pour accéder au vote.</p>
+                    {% else %}
+                        <p>Aucun scrutin n'est en cours pour le moment.</p>
+                    {% endif %}
 
                 <div class="scrutin-list">
+                    {% for scrutin in scrutins %}
+                        {% if scrutin.statut == 'En cours' %}
+                            <button class="scrutin-card" data-scrutin="conseil"
+                                data-title="{{ scrutin.type }}"
+                                data-date="Du {{ scrutin.dateouverture.strftime('%d/%m/%Y') }}
+                                au {{ scrutin.datecloture.strftime('%d/%m/%Y') }}">
 
-                    <button class="scrutin-card" data-scrutin="conseil"
-                        data-title="Conseil étudiant 2026"
-                        data-date="Du 1 au 5 décembre 2026"
-                        data-location="Campus Bastide">
-
-                        <span class="scrutin-name">Conseil étudiant 2026</span>
-                        <span class="scrutin-detail"><i class="bi bi-calendar3"></i> Du 1 au 5 décembre 2026</span>
-                        <span class="scrutin-detail"><i class="bi bi-geo-alt-fill"></i> Campus Bastide</span>
-                        <span class="scrutin-arrow">›</span>
-                    </button>
-
-                    <button class="scrutin-card" data-scrutin="budget"
-                        data-title="Budget participatif"
-                        data-date="Du 10 au 12 décembre 2026"
-                        data-location="Campus Talence">
-
-                        <span class="scrutin-name">Budget participatif</span>
-                        <span class="scrutin-detail"><i class="bi bi-calendar3"></i> Du 10 au 12 décembre 2026</span>
-                        <span class="scrutin-detail"><i class="bi bi-geo-alt-fill"></i> Campus Talence</span>
-                        <span class="scrutin-arrow">›</span>
-                    </button>
-
-                    <button class="scrutin-card" data-scrutin="formation"
-                        data-title="Commission formation"
-                        data-date="Du 15 au 18 janvier 2027"
-                        data-location="Campus Pessac">
-
-                        <span class="scrutin-name">Commission formation</span>
-                        <span class="scrutin-detail"><i class="bi bi-calendar3"></i> Du 15 au 18 janvier 2027</span>
-                        <span class="scrutin-detail"><i class="bi bi-geo-alt-fill"></i> Campus Pessac</span>
-                        <span class="scrutin-arrow">›</span>
-                    </button>
-
+                                <span class="scrutin-name">{{ scrutin.type }}</span>
+                                <span class="scrutin-detail"><i class="bi bi-calendar3"></i>Du {{ scrutin.dateouverture.strftime('%d/%m/%Y') }}
+                                au {{ scrutin.datecloture.strftime('%d/%m/%Y') }}</span>
+                                <span class="scrutin-arrow">›</span>
+                            </button>
+                        {% endif %}
+                    {% endfor %}
                 </div>
             </section>
 
