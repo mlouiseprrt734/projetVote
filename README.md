@@ -17,6 +17,12 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 
 pip install -r requirements.txt
 ```
+Vous devez vous connecter au CREMI par SSH pour accéder à la base de données : 
+```bash
+ssh IDNUM@ssh.emi.u-bordeaux.fr -L 5432:pgsql:5432
+```
 Vous pouvez lancer l'application avec la commande : 
 ```bash
 python run.py
+```
+Remplacez le 127.0.0.1 par localhost (sinon l'authentification par passkey ne marche pas)
