@@ -16,38 +16,40 @@
                 <button class="btnsave" type="submit" form="formscrutin">Créer le scrutin</button>
                 <h1 class="logintitle1">Création</h1>
             </div>
-            <form action="#" method="post" class="formscrutin" id="formscrutin">
+            <form action="{{ url_for('main.creationscrutin') }}" method="post" class="formscrutin" id="formscrutin">
+                {% if erreur %}
+                    <p class="erreur" role="alert">{{ erreur }}</p>
+                {% endif %}
                 <h4>Informations générales</h4>
                 <div>
                     <label for="titre" class="formtxt">Titre du scrutin <span class="obligatoire">*</span></label>
-                    <input type="text" id="titre" name="titre" required>
-                </div>
-
-                <div>
-                    <label for="description" class="formtxt">Description</label>
-                    <textarea id="description" name="description"></textarea>
+                    <input type="text" id="titre" name="titre" maxlength="50" value="{{ request.form.get('titre', '') }}" required>
                 </div>
 
                 <h4>Dates</h4>
                 <div class="dates">
                     <div>
                         <label for="date-debut" class="formtxt">Date de début <span class="obligatoire">*</span></label>
-                        <input type="date" id="date-debut" name="date_debut" required>
+                        <input type="date" id="date-debut" name="date_debut" value="{{ request.form.get('date_debut', '') }}" required>
                     </div>
 
                     <div>
                         <label for="date-fin" class="formtxt">Date de fin <span class="obligatoire">*</span></label>
-                        <input type="date" id="date-fin" name="date_fin" required>
+                        <input type="date" id="date-fin" name="date_fin" value="{{ request.form.get('date_fin', '') }}" required>
                     </div>
                 </div>
 
                 <h4>Lieu de vote</h4>
                 <div>
-                    <select id="lieu" class="formtxt" name="lieu">
-                        <option value="">Choisir un lieu</option>
+                    <label for="lieu" class="formtxt">Choisissez un ou plusieurs lieux <span class="obligatoire">*</span></label>
+                    <select id="lieu" class="formtxt" name="lieux" multiple size="5" required>
+                        {% for lieu in lieux %}
+                            <option value="{{ lieu.idlieu }}" {% if lieu.idlieu|string in lieux_selectionnes %}selected{% endif %}>{{ lieu.nom }}</option>
+                        {% endfor %}
                     </select>
                 </div>
             </form>
         </div>
+        <script src="/app/static/scrutin.js"></script>
     </body>
 </html>
