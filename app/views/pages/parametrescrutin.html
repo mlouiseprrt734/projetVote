@@ -16,7 +16,7 @@
                 <button class="btnsave" type="submit" form="formscrutin">Enregistrer</button>
                 <h1 class="logintitle1">Paramètres</h1>
             </div>
-            <form action="{{ url_for('main.parametrescrutin', idscrutin=scrutin.idscrutin) }}" method="post" class="formscrutin" id="formscrutin">
+            <form action="{{ url_for('main.updatescrutin', idscrutin=scrutin.idscrutin) }}" method="post" class="formscrutin" id="formscrutin">
                 <h4>Informations générales</h4>
                 <div>
                     <label for="type" class="formtxt">Nom du scrutin <span class="obligatoire">*</span></label>
@@ -36,6 +36,16 @@
                         <label for="datecloture" class="formtxt">Date de fin <span class="obligatoire">*</span></label>
                         <input type="date" id="datecloture" name="datecloture" value="{{ scrutin.datecloture }}" required>
                     </div>
+                </div>
+
+                <h4>Lieux de vote</h4>
+                <div>
+                    <label for="lieux" class="formtxt">Sélectionnez un ou plusieurs lieux <span class="obligatoire">*</span></label>
+                    <select id="lieux" class="formtxt" name="lieux" multiple size="5" required>
+                        {% for lieu in lieux %}
+                            <option value="{{ lieu.idlieu }}" {% if lieu.idlieu in lieux_selectionnes %}selected{% endif %}>{{ lieu.nom }}</option>
+                        {% endfor %}
+                    </select>
                 </div>
 
                 <h4>Statut du vote</h4>

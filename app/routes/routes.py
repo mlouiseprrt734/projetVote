@@ -13,10 +13,10 @@ bp.add_url_rule("/resultspage", "resultspage", main_controller.resultspage)
 #routes de gestion du scrutin
 bp.add_url_rule("/organisationpage", "organisationpage", organisation_controller.organisationpage)
 bp.add_url_rule("/detailscrutin/<int:idscrutin>", "detailscrutin", organisation_controller.detailscrutin)
-bp.add_url_rule("/creationscrutin", "creationscrutin", organisation_controller.creationscrutin)
+bp.add_url_rule("/creationscrutin","creationscrutin",organisation_controller.creationscrutin,methods=["GET", "POST"],)
+bp.add_url_rule("/updatescrutin/<int:idscrutin>", "updatescrutin", organisation_controller.updatescrutin, methods=["GET", "POST"])
 
 bp.add_url_rule("/RGPDpage", "RGPDpage", main_controller.RGPDpage)
-bp.add_url_rule("/parametrescrutin/<int:idscrutin>", "parametrescrutin", organisation_controller.parametrescrutin, methods=["GET", "POST"])
 
 
 #routes pour le contrôle de présence
