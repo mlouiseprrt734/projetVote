@@ -3,7 +3,7 @@ from app import db
 from app.models.autorise import Autorise
 from app.models.lieu_model import Lieu
 from app.models.scrutin_model import Scrutin
-from app.models.organisation_model import Scrutin
+from app.models.scrutin_model import Scrutin
 from app.models.electeurs_model import Electeur
 from app.models.scrutin_model import Participation, Choix, Bulletin
 from datetime import date
