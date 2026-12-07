@@ -3,16 +3,49 @@ from app import db
 from app.models.autorise import Autorise
 from app.models.lieu_model import Lieu
 from app.models.scrutin_model import Scrutin
+from app.models.organisation_model import Scrutin
+from app.models.electeurs_model import Electeur
+from app.models.scrutin_model import Participation, Choix, Bulletin
 from datetime import date
 
 def organisationpage():
     scrutins = Scrutin.query.order_by(Scrutin.dateouverture.desc()).all()
     return render_template("pages/organisationpage.html", scrutins=scrutins)
 
+# def detailscrutin(idscrutin):
+#     scrutin = db.session.get(Scrutin, idscrutin)
+#     if scrutin is None:
+#         abort(404)
+#     return render_template("pages/detailscrutin.html", scrutin=scrutin)
+
 def detailscrutin(idscrutin):
     scrutin = db.session.get(Scrutin, idscrutin)
     if scrutin is None:
         abort(404)
+
+    #recup électeurs
+    participations = (
+        Participation.query
+        .join(Electeur)
+        .filter(Participation.idscrutin == idscrutin)
+        .order_by(Electeur.nom)
+        .all()
+    )
+
+    #recup les bulletins dde la bdd
+    bulletins = (
+        db.session.query(Bulletin, Choix.libelle)
+        .join(Choix, db.and_(
+                Bulletin.idchoix == Choix.idchoix,
+                Bulletin.idscrutin == Choix.idscrutin
+            )
+        )
+        .filter(Bulletin.idscrutin == idscrutin)
+        .all()
+    )
+
+    return render_template(
+        "pages/detailscrutin.html", scrutin=scrutin, participations=participations, bulletins=bulletins)
 
     lieux = (
       db.session.query(Lieu)
