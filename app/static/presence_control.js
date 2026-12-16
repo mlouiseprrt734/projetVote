@@ -28,9 +28,7 @@ document.getElementById('presence-control-form').addEventListener('submit', asyn
             const result = await response.json();
 
             if (response.ok && result.message) {
-                alert("Succès : " + result.message);
-                //à modifier pour rediriger vers la page de vote
-                //window.location.href = "/ballotpage";
+                window.location.href = "/ballotpage";
             } else {
                 errorDiv.textContent = result.error || "Votre présence ne peut pas être confirmée.";
             }

@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='ballotpage.css') }}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-    <script src="{{ url_for('static', filename='ballotpage.js') }}" defer></script>
+    <script type="module" src="{{ url_for('static', filename='ballotpage.js') }}"></script>
 </head>
 
 <body>
@@ -27,51 +27,16 @@
                 <p class="logintxt1">Sélectionnez le scrutin auquel vous souhaitez participer.</p>
             </div>
 
-            <!-- liste des scrutins -->
+            <!-- liste des scrutins ouverts auxquels l'électeur est inscrit -->
             <section id="scrutin-selection" class="ballot-view">
 
                 <h2>Scrutins disponibles</h2>
-                <p>Choisissez un scrutin pour accéder au vote.</p>
 
-                <div class="scrutin-list">
-
-                    <button class="scrutin-card" data-scrutin="conseil"
-                        data-title="Conseil étudiant 2026"
-                        data-date="Du 1 au 5 décembre 2026"
-                        data-location="Campus Bastide">
-
-                        <span class="scrutin-name">Conseil étudiant 2026</span>
-                        <span class="scrutin-detail"><i class="bi bi-calendar3"></i> Du 1 au 5 décembre 2026</span>
-                        <span class="scrutin-detail"><i class="bi bi-geo-alt-fill"></i> Campus Bastide</span>
-                        <span class="scrutin-arrow">›</span>
-                    </button>
-
-                    <button class="scrutin-card" data-scrutin="budget"
-                        data-title="Budget participatif"
-                        data-date="Du 10 au 12 décembre 2026"
-                        data-location="Campus Talence">
-
-                        <span class="scrutin-name">Budget participatif</span>
-                        <span class="scrutin-detail"><i class="bi bi-calendar3"></i> Du 10 au 12 décembre 2026</span>
-                        <span class="scrutin-detail"><i class="bi bi-geo-alt-fill"></i> Campus Talence</span>
-                        <span class="scrutin-arrow">›</span>
-                    </button>
-
-                    <button class="scrutin-card" data-scrutin="formation"
-                        data-title="Commission formation"
-                        data-date="Du 15 au 18 janvier 2027"
-                        data-location="Campus Pessac">
-
-                        <span class="scrutin-name">Commission formation</span>
-                        <span class="scrutin-detail"><i class="bi bi-calendar3"></i> Du 15 au 18 janvier 2027</span>
-                        <span class="scrutin-detail"><i class="bi bi-geo-alt-fill"></i> Campus Pessac</span>
-                        <span class="scrutin-arrow">›</span>
-                    </button>
-
-                </div>
+                <p id="scrutins-message">Chargement des scrutins…</p>
+                <div class="scrutin-list" id="scrutin-list"></div>
             </section>
 
-            <!-- main page de vote -->
+            <!-- page de vote -->
             <section id="vote-screen" class="ballot-view" hidden>
 
                 <button class="ballot-return" id="back-to-scrutins">← Tous les scrutins</button>
@@ -100,39 +65,13 @@
                     </ol>
                 </div>
 
-                <!-- étape 1 Choix de la liste -->
+                <!-- étape 1 : choix -->
                 <section class="ballot-panel" data-vote-stage="1">
 
                     <h2>Sélectionnez votre choix</h2>
-                    <p>Choisissez une liste parmi celles proposées.</p>
+                    <p>Choisissez une liste parmi celles proposées, ou votez blanc.</p>
 
-                    <div class="ballot-choices">
-
-                        <label class="ballot-choice">
-                            <input type="radio" name="voteChoice">
-                            <span class="ballot-choice-body">
-                                <strong>Liste A</strong>
-                                <small>Étudiantes et étudiants d'abord</small>
-                            </span>
-                        </label>
-
-                        <label class="ballot-choice">
-                            <input type="radio" name="voteChoice">
-                            <span class="ballot-choice-body">
-                                <strong>Liste B</strong>
-                                <small>Agir ensemble</small>
-                            </span>
-                        </label>
-
-                        <label class="ballot-choice">
-                            <input type="radio" name="voteChoice">
-                            <span class="ballot-choice-body">
-                                <strong>Liste C</strong>
-                                <small>Campus durable</small>
-                            </span>
-                        </label>
-
-                    </div>
+                    <div class="ballot-choices" id="ballot-choices"></div>
 
                     <div class="ballot-actions">
                         <button class="ballot-secondary" id="back-to-lists">Retour</button>
@@ -140,29 +79,38 @@
                     </div>
                 </section>
 
-                <!-- etape 2 : Confirmation -->
+                <!-- étape 2 : confirmation -->
                 <section class="ballot-panel" data-vote-stage="2" hidden>
 
                     <h2>Confirmez votre choix</h2>
-                    <p>Vérifiez votre sélection avant de confirmer.</p>
+                    <p>Vérifiez votre sélection : une fois confirmé, votre vote est définitif.</p>
 
                     <div class="ballot-summary">
                         <strong id="ballot-review-name"></strong>
                         <p id="ballot-review-description"></p>
                     </div>
 
+                    <p class="ballot-warning" id="vote-error" hidden></p>
+
                     <div class="ballot-actions">
                         <button class="ballot-secondary" id="back-to-choice">Modifier</button>
-                        <button class="ballot-primary" id="confirm-choice">Confirmer →</button>
+                        <button class="ballot-primary" id="confirm-choice">Confirmer mon vote →</button>
                     </div>
                 </section>
 
-                <!-- etape 3 : Validation -->
+                <!-- étape 3 : enregistrement -->
                 <section class="ballot-panel ballot-final" data-vote-stage="3" hidden>
 
-                    <span class="ballot-final-symbol">✓</span>
-                    <h2>Simulation terminée</h2>
-                    <p>Aucun vote n'a été enregistré.</p>
+                    <span class="ballot-final-symbol" id="vote-symbol">✓</span>
+                    <h2 id="vote-status">Vote enregistré</h2>
+                    <p id="vote-detail" aria-live="polite">Votre bulletin chiffré a été déposé dans l'urne.</p>
+
+                    <div class="ballot-summary" id="vote-receipt">
+                        <p>Votre reçu (empreinte de votre bulletin dans l'urne) :</p>
+                        <strong id="vote-receipt-value"></strong>
+                        <p>Conservez-le : il vous permet de vérifier que votre bulletin figure dans le registre publié, sans révéler votre choix.</p>
+                        <p><a id="vote-receipt-link" href="#">Vérifier mon reçu</a></p>
+                    </div>
 
                     <div class="ballot-actions">
                         <button class="ballot-primary" id="restart-vote">Retour aux scrutins</button>
@@ -171,17 +119,17 @@
 
             </section>
 
-            <!-- Informations RGPD... Link to be added !-->
             <div class="ballot-footer">
                 <a href="#ballot-rgpd">Mentions RGPD et confidentialité</a>
             </div>
 
             <div id="ballot-rgpd" class="ballot-rgpd">
                 <h2>Informations sur les données personnelles</h2>
-                <p>Cette simulation n'enregistre aucun vote. Les mentions RGPD définitives seront ajoutées par l'équipe.</p>
+                <p>Le registre d'émargement indique que vous avez voté, jamais pour qui. Votre bulletin est chiffré sur votre téléphone puis déposé dans l'urne sans aucun lien avec votre identité. Seuls les vérificateurs, réunis après la clôture, peuvent déchiffrer l'ensemble des bulletins.</p>
             </div>
 
         </main>
     </div>
+
 </body>
 </html>

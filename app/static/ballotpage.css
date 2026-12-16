@@ -374,3 +374,12 @@
     font-size: 14px;
     cursor: pointer;
 }
+
+/* reçu de vote : empreinte hexadécimale longue*/
+#vote-receipt-value {
+    display: block;
+    margin: 8px 0;
+    font-family: ui-monospace, monospace;
+    font-size: 0.85em;
+    overflow-wrap: anywhere;
+}

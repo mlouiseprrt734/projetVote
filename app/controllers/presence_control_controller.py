@@ -1,5 +1,9 @@
 import math
-from flask import has_request_context, request, jsonify
+import time
+from flask import has_request_context, request, jsonify, session
+
+# Délai pour voter après la preuve de présence (secondes)
+DUREE_PREUVE_PRESENCE = 180
 
 ##Contrôle de présence##
 def verify_presence():
@@ -24,8 +28,10 @@ def verify_presence():
             "error": "Vous n'êtes pas connecté au réseau Wifi de votre lieu de vote."
         }), 400
 
-    if is_code_valid() and is_within_voting_radius() and is_connected_to_site_network():
-        return jsonify({"message": "Votre présence a bien été confirmée."}), 200
+    # Les trois contrôles ont réussi : la preuve est gardée en session, le temps de voter
+    # (vote_controller.voter la consomme).
+    session["presence_validee_jusqua"] = int(time.time()) + DUREE_PREUVE_PRESENCE
+    return jsonify({"message": "Votre présence a bien été confirmée."}), 200
 
 
 

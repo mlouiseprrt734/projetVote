@@ -1,5 +1,5 @@
 from flask import Blueprint
-from ..controllers import main_controller, presence_control_controller, totp_controller, electeurs_controller, auth_controller, organisation_controller
+from ..controllers import main_controller, presence_control_controller, totp_controller, electeurs_controller, auth_controller, organisation_controller, vote_controller
 
 bp = Blueprint("main",__name__)
 
@@ -32,6 +32,19 @@ bp.add_url_rule("/login/complete", "login_complete", auth_controller.login_compl
 
 #route pour le TOTP
 bp.add_url_rule("/totp", "totp", totp_controller.get_totp)
+
+#enregistrement du vote : bulletin chiffré sur le téléphone, urne sans identité, registre public
+bp.add_url_rule("/vote/scrutins", "vote_scrutins", vote_controller.mes_scrutins, methods=["GET"])
+bp.add_url_rule("/vote/scrutin/<int:idscrutin>/cles", "vote_cles", vote_controller.cles_scrutin, methods=["GET"])
+bp.add_url_rule("/vote", "voter", vote_controller.voter, methods=["POST"])
+bp.add_url_rule("/vote/registre/<int:idscrutin>", "vote_registre", vote_controller.registre, methods=["GET"])
+bp.add_url_rule("/verifier-recu", "verifier_recu", vote_controller.verifier_recu, methods=["GET"])
+#espace vérificateur : dépouillement dans le navigateur, publication protégée par un défi
+bp.add_url_rule("/verificateur", "verificateur", vote_controller.verificateur, methods=["GET"])
+bp.add_url_rule("/verificateur/<int:idscrutin>/defi", "verificateur_defi", vote_controller.defi_publication, methods=["GET"])
+bp.add_url_rule("/verificateur/<int:idscrutin>/publier", "verificateur_publier", vote_controller.publier, methods=["POST"])
+#résultats pour l'organisateur : uniquement après la clôture et le dépouillement
+bp.add_url_rule("/detailscrutin/<int:idscrutin>/resultats", "afficher_resultats_scrutin", vote_controller.resultats_organisateur, methods=["GET"])
 
 #route pour récupérer les électeurs
 bp.add_url_rule('/electeurs', "electeurs", electeurs_controller.get_electeurs, methods=["GET"])
