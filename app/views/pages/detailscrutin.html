@@ -25,7 +25,7 @@
             <div class="btn-scrutin">
                 <a><img src="../../static/media/silhouette.png" style="background-color: #72def7;">Gérer les listes</a>
                 <hr>
-                <a><img src="../../static/media/silhouette.png" style="background-color: #72f78b;">Gérer les électeurs</a>
+                <a href="{{ url_for('main.afficher_participants_scrutin',idscrutin=scrutin.idscrutin) }}"><img src="../../static/media/silhouette.png" style="background-color: #72f78b;">Gérer les électeurs</a>
                 <hr>
                 <a href="{{ url_for('main.afficher_resultats_scrutin', idscrutin=scrutin.idscrutin) }}"><img src="../../static/media/results.png" style="background-color: #fc931c;">Voir les résultats</a>
                 <hr>
