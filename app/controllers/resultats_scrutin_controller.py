@@ -2,7 +2,7 @@
 from flask import render_template, abort, session, redirect, url_for
 
 from app import db
-from app.models.organisation_model import Scrutin
+from app.models.scrutin_model import Scrutin
 from app.models.scrutin_model import Bulletin, Choix, Participation
 
 

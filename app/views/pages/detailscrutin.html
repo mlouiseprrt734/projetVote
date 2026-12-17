@@ -22,6 +22,13 @@
                     <span class="inscrits-scrutin" style="background-color: red; border-radius: 5px; padding: 5px; color: white;">{{ scrutin.statut }}</span>
                 {% endif %}
             </a>
+            <h4>Lieux</h4>
+            <ul>
+                {% for lieu in lieux %}
+                    <li>{{ lieu.nom }}</li>
+                {% endfor %}
+            </ul>
+
             <div class="btn-scrutin">
                 <a><img src="../../static/media/silhouette.png" style="background-color: #72def7;">Gérer les listes</a>
                 <hr>
@@ -29,7 +36,7 @@
                 <hr>
                 <a href="{{ url_for('main.afficher_resultats_scrutin', idscrutin=scrutin.idscrutin) }}"><img src="../../static/media/results.png" style="background-color: #fc931c;">Voir les résultats en temps réel</a>
                 <hr>
-                <a href="{{ url_for('main.parametrescrutin', idscrutin=scrutin.idscrutin) }}"><img src="../../static/media/rouedentee.png" style="background-color: #72f78b;">Modifier les paramètres</a>
+                <a href="{{ url_for('main.updatescrutin', idscrutin=scrutin.idscrutin) }}"><img src="../../static/media/rouedentee.png" style="background-color: #72f78b;">Modifier les paramètres</a>
             </div>
         </div>
     </body>

@@ -8,6 +8,15 @@ bp.add_url_rule("/loginpage", "loginpage", main_controller.loginpage)
 bp.add_url_rule("/registerpage", "registerpage", main_controller.registerpage)
 bp.add_url_rule("/navigation", "navigation", main_controller.navigation)
 bp.add_url_rule("/ballotpage", "ballotpage", main_controller.ballotpage)
+bp.add_url_rule("/resultspage", "resultspage", main_controller.resultspage)
+
+#routes de gestion du scrutin
+bp.add_url_rule("/organisationpage", "organisationpage", organisation_controller.organisationpage)
+bp.add_url_rule("/detailscrutin/<int:idscrutin>", "detailscrutin", organisation_controller.detailscrutin)
+bp.add_url_rule("/creationscrutin","creationscrutin",organisation_controller.creationscrutin,methods=["GET", "POST"],)
+bp.add_url_rule("/updatescrutin/<int:idscrutin>", "updatescrutin", organisation_controller.updatescrutin, methods=["GET", "POST"])
+
+bp.add_url_rule("/RGPDpage", "RGPDpage", main_controller.RGPDpage)
 bp.add_url_rule("/resultspage", "resultspage",  resultats_scrutin_controller.afficher_mes_scrutins,methods=["GET"])
 bp.add_url_rule("/organisationpage", "organisationpage", organisation_controller.organisationpage)
 bp.add_url_rule("/detailscrutin/<int:idscrutin>", "detailscrutin", organisation_controller.detailscrutin)
@@ -29,7 +38,7 @@ bp.add_url_rule("/detailscrutin/<int:idscrutin>/electeurs", "afficher_participan
 bp.add_url_rule("/detailscrutin/<int:idscrutin>/resultats","afficher_resultats_scrutin",resultats_scrutin_controller.afficher_resultats_organisateur,methods=["GET"])
 bp.add_url_rule("/scrutins-perso/<int:idscrutin>/resultats","resultats_electeur",resultats_scrutin_controller.afficher_resultats_scrutin,methods=["GET"])
 
-#contrôle de présence
+#routes pour le contrôle de présence
 bp.add_url_rule("/presence-control", "presence_control", main_controller.presence_control)
 bp.add_url_rule("/verify-presence", "verify_presence", presence_control_controller.verify_presence, methods=["POST"])
 
