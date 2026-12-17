@@ -13,7 +13,7 @@
                 <img class="logovoteapp" src="../static/media/logovote.jpg" alt="image d'une main plaçant un vote dans une urne">
             </div>
 
-            <h1 class="logintitle1">Preuve de présence</h1>
+            <h1 class="logintitle1">Preuve de présence {{scrutin.type}}</h1>
             <p class="logintxt1"><strong>Etape 1 :</strong> Activez votre localisation.</p>
             <p class="logintxt1"><strong>Etape 2 :</strong> Connectez-vous au réseau Wifi de votre lieu de vote.</p>
             <p class="logintxt1"><strong>Etape 3 :</strong> Saisissez le code affiché sur le lieu de vote pour accéder au scrutin.</p>
@@ -22,7 +22,7 @@
                 <div class="presence-number-circle">1234</div>
             </div>
 
-            <form id="presence-control-form">
+            <form id="presence-control-form" data-vote-url="{{ url_for('main.voteballotpage', idscrutin=scrutin.idscrutin)}}">
                 <div class="form-group">
                     <label for="code">Code de présence <span>*</span></label>
                     <input type="text" id="code" name="code" placeholder="Ex. 7K3M9">
