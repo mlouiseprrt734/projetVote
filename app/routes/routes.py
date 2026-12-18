@@ -8,6 +8,7 @@ bp.add_url_rule("/loginpage", "loginpage", main_controller.loginpage)
 bp.add_url_rule("/registerpage", "registerpage", main_controller.registerpage)
 bp.add_url_rule("/navigation", "navigation", main_controller.navigation)
 bp.add_url_rule("/ballotpage", "ballotpage", main_controller.ballotpage)
+bp.add_url_rule("/voteballotpage/<int:idscrutin>", "voteballotpage", main_controller.voteballotpage)
 bp.add_url_rule("/resultspage", "resultspage", main_controller.resultspage)
 
 #routes de gestion du scrutin
@@ -34,12 +35,14 @@ bp.add_url_rule("/mes-scrutins-votes", "mes_scrutins_votes", resultats_scrutin_c
 # Afficher la liste des électeurs d'un scrutin
 bp.add_url_rule("/detailscrutin/<int:idscrutin>/electeurs", "afficher_participants_scrutin", participants_scrutin_controller.afficher_participants_scrutin, methods=["GET"])
 
+#contrôle de présence
+bp.add_url_rule("/presence-control/<int:idscrutin>", "presence_control", main_controller.presence_control)
 # Afficher les résultats d'un scrutin
 bp.add_url_rule("/detailscrutin/<int:idscrutin>/resultats","afficher_resultats_scrutin",resultats_scrutin_controller.afficher_resultats_organisateur,methods=["GET"])
 bp.add_url_rule("/scrutins-perso/<int:idscrutin>/resultats","resultats_electeur",resultats_scrutin_controller.afficher_resultats_scrutin,methods=["GET"])
 
 #routes pour le contrôle de présence
-bp.add_url_rule("/presence-control", "presence_control", main_controller.presence_control)
+#bp.add_url_rule("/presence-control", "presence_control", main_controller.presence_control)
 bp.add_url_rule("/verify-presence", "verify_presence", presence_control_controller.verify_presence, methods=["POST"])
 
 #route pour l'affichage du code TOTP
