@@ -924,16 +924,29 @@ body:has(.sidetoggle:checked) {
 }
 
 .barre-resultat {
+    display: block;
+    width: 100%;
     height: 10px;
     margin-top: 10px;
     overflow: hidden;
+    border: 0;
+    border-radius: 10px;
+    background: #e7ebf0;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.barre-resultat::-webkit-progress-bar {
     border-radius: 10px;
     background: #e7ebf0;
 }
 
-.barre-resultat span {
-    display: block;
-    height: 100%;
+.barre-resultat::-webkit-progress-value {
+    border-radius: 10px;
+    background: #ff6900;
+}
+
+.barre-resultat::-moz-progress-bar {
     border-radius: 10px;
     background: #ff6900;
 }
@@ -1108,12 +1121,20 @@ body:has(.sidetoggle:checked) {
     margin-top: 25px;
 }
 
-.ballot-actions button {
+.ballot-actions button,
+.ballot-actions a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 100%;
     min-height: 45px;
+    padding: 10px 14px;
     border-radius: 10px;
     font-size: 15px;
     font-weight: bold;
+    font-family: inherit;
+    text-align: center;
+    text-decoration: none;
     cursor: pointer;
 }
 
@@ -1129,8 +1150,15 @@ body:has(.sidetoggle:checked) {
     border: 1px solid #0b214d;
 }
 
-.ballot-actions button:hover:not(:disabled) {
+.ballot-actions button:hover:not(:disabled),
+.ballot-actions a:hover {
     transform: scale(1.02);
+}
+
+.ballot-actions button:focus-visible,
+.ballot-actions a:focus-visible {
+    outline: 3px solid rgba(255, 128, 0, 0.35);
+    outline-offset: 2px;
 }
 
 .ballot-primary:disabled {
@@ -1590,5 +1618,121 @@ body:has(.sidetoggle:checked) {
     .totp-page {
         padding-left: 12px;
         padding-right: 12px;
+    }
+}
+
+.scrutin-form {
+    gap: 0;
+}
+
+.scrutin-form h4 {
+    margin: 22px 0 10px;
+    color: #17234f;
+    font-size: 1rem;
+}
+
+.scrutin-form label {
+    display: block;
+    margin-bottom: 7px;
+    color: #334155;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.scrutin-form input,
+.scrutin-form select,
+.scrutin-form textarea {
+    width: 100%;
+    min-height: 48px;
+    margin: 0 0 6px;
+    padding: 11px 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #17234f;
+    font: inherit;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.scrutin-form input:hover,
+.scrutin-form select:hover,
+.scrutin-form textarea:hover {
+    border-color: #94a3b8;
+}
+
+.scrutin-form input:focus-visible,
+.scrutin-form select:focus-visible,
+.scrutin-form textarea:focus-visible {
+    border-color: #ff8000;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255, 128, 0, 0.2);
+}
+
+.scrutin-form .dates {
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.scrutin-form .dates > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.scrutin-form .dates input {
+    width: 100%;
+}
+
+.scrutin-form select[multiple] {
+    min-height: 150px;
+    padding: 8px;
+}
+
+.scrutin-form select[multiple] option {
+    padding: 8px;
+    border-radius: 6px;
+}
+
+.scrutin-form .obligatoire {
+    color: #b42318;
+}
+
+.scrutin-form-page .erreur {
+    padding: 12px 14px;
+    border: 1px solid #f3c7c4;
+    border-radius: 9px;
+    background: #fff1f0;
+    color: #912018;
+}
+
+.scrutin-form-page .btnsave {
+    width: auto;
+    min-width: 160px;
+    min-height: 46px;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.scrutin-form-page .btnsave:hover {
+    background-color: #e66f00;
+    transform: translateY(-1px);
+}
+
+.scrutin-form-page .btnsave:focus-visible {
+    outline: 3px solid rgba(255, 128, 0, 0.35);
+    outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+    .scrutin-form-page .scrutin-form-heading {
+        align-items: flex-start;
+        flex-direction: column-reverse;
+        gap: 12px;
+    }
+
+    .scrutin-form-page .btnsave {
+        width: 100%;
     }
 }

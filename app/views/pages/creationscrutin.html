@@ -8,16 +8,16 @@
     </head>
     <body>
         {% include "partials/sidenav.html" %}
-        <div class="organisationcontainer">
+        <div class="organisationcontainer scrutin-form-page">
             <div class="topbar">
                 <a class="backbtn" href="{{ url_for('main.organisationpage') }}">← Retour</a>
                 <img class="logovoteapp" src="../static/media/logovote.jpg" alt="image d'une main plaçant un vote dans une urne">
             </div>
-            <div class="topbar">
+            <div class="topbar scrutin-form-heading">
                 <button class="btnsave" type="submit" form="formscrutin">Créer le scrutin</button>
                 <h1 class="logintitle1">Création</h1>
             </div>
-            <form action="{{ url_for('main.creationscrutin') }}" method="post" class="formscrutin" id="formscrutin">
+            <form action="{{ url_for('main.creationscrutin') }}" method="post" class="formscrutin scrutin-form" id="formscrutin">
                 {% if erreur %}
                     <p class="erreur" role="alert">{{ erreur }}</p>
                 {% endif %}
