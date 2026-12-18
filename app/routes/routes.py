@@ -9,7 +9,6 @@ bp.add_url_rule("/registerpage", "registerpage", main_controller.registerpage)
 bp.add_url_rule("/navigation", "navigation", main_controller.navigation)
 bp.add_url_rule("/ballotpage", "ballotpage", main_controller.ballotpage)
 bp.add_url_rule("/voteballotpage/<int:idscrutin>", "voteballotpage", main_controller.voteballotpage)
-bp.add_url_rule("/resultspage", "resultspage", main_controller.resultspage)
 
 #routes de gestion du scrutin
 bp.add_url_rule("/organisationpage", "organisationpage", organisation_controller.organisationpage)
@@ -19,11 +18,6 @@ bp.add_url_rule("/updatescrutin/<int:idscrutin>", "updatescrutin", organisation_
 
 bp.add_url_rule("/RGPDpage", "RGPDpage", main_controller.RGPDpage)
 bp.add_url_rule("/resultspage", "resultspage",  resultats_scrutin_controller.afficher_mes_scrutins,methods=["GET"])
-bp.add_url_rule("/organisationpage", "organisationpage", organisation_controller.organisationpage)
-bp.add_url_rule("/detailscrutin/<int:idscrutin>", "detailscrutin", organisation_controller.detailscrutin)
-bp.add_url_rule("/creationscrutin", "creationscrutin", main_controller.creationscrutin)
-bp.add_url_rule("/RGPDpage", "RGPDpage", main_controller.RGPDpage)
-bp.add_url_rule("/parametrescrutin/<int:idscrutin>", "parametrescrutin", organisation_controller.parametrescrutin, methods=["GET", "POST"])
 bp.add_url_rule("/electeurs","electeurs", electeurs_controller.get_electeurs,methods=["GET"])
 
 # Gestion des électeurs associés à un scrutin

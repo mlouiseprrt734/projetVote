@@ -1,5 +1,5 @@
 from flask import jsonify, render_template, abort
-from app.models.organisation_model import Choix, Scrutin
+from app.models.scrutin_model import Choix, Scrutin
 from app import db
 
 def loginpage():
