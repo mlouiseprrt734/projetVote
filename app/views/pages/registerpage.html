@@ -7,6 +7,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
     </head>
     <body>
+        {% include "partials/sidenav.html" %}
         <div class="containerlogin">
             <div class="topbar">
                 <a class="backbtn" href="{{ url_for('main.homepage') }}">🠔 Retour</a>
@@ -29,6 +30,7 @@
                 <p class="txtinfo">Votre passkey restera sécurisée et liée à votre appareil.</p>
             </div>
         </div>
+        {% include "partials/site_footer.html" %}
         <script src="{{ url_for('static', filename='auth_register.js') }}"></script>
     </body>
 </html>

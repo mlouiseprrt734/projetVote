@@ -6,18 +6,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='ballotpage.css') }}">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
     <script src="{{ url_for('static', filename='voteballotpage.js') }}" defer></script>
 </head>
 
 <body>
+    {% include "partials/sidenav.html" %}
     <div class="containerlogin">
 
         <div class="topbar">
             <a class="backbtn" href="{{ url_for('main.ballotpage') }}">← Tous les scrutins</a>
             <img class="logovoteapp" src="{{ url_for('static', filename='media/logovote.jpg') }}" alt="Logo Vote U">
         </div>
+
 
         <main class="ballot-main">
 
@@ -101,16 +101,8 @@
 
             </section>
 
-            <div class="ballot-footer">
-                <a href="#ballot-rgpd">Mentions RGPD et confidentialité</a>
-            </div>
-
-            <div id="ballot-rgpd" class="ballot-rgpd">
-                <h2>Informations sur les données personnelles</h2>
-                <p>Cette simulation n'enregistre aucun vote. Les mentions RGPD définitives seront ajoutées par l'équipe.</p>
-            </div>
-
         </main>
     </div>
+    {% include "partials/site_footer.html" %}
 </body>
 </html>

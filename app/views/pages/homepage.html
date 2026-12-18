@@ -7,6 +7,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
     </head>
     <body>
+        {% include "partials/sidenav.html" %}
         <div class="containerhome">
             <img class="logovotehome" src="../static/media/logovote.jpg" alt="image d'une main plaçant un vote dans une urne">
 
@@ -24,5 +25,6 @@
             <img class="logodochome" src="../static/media/document.png" alt="image PNG de document">
             <a class="RGPD" href="{{ url_for('main.RGPDpage') }}">Politique de confidentialité et RGPD ➜</a>
         </div>
+        {% include "partials/site_footer.html" %}
     </body>
 </html>

@@ -7,6 +7,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
     </head>
     <body>
+        {% include "partials/sidenav.html" %}
         <div class="organisationcontainer">
             <div class="topbar">
                 <a class="backbtn" href="{{ url_for('main.organisationpage') }}">← Retour</a>
@@ -39,5 +40,6 @@
                 <a href="{{ url_for('main.updatescrutin', idscrutin=scrutin.idscrutin) }}"><img src="../../static/media/rouedentee.png" style="background-color: #72f78b;">Modifier les paramètres</a>
             </div>
         </div>
+        {% include "partials/site_footer.html" %}
     </body>
 </html>
