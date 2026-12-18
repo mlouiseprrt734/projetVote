@@ -53,31 +53,16 @@
                     <p>Choisissez une liste parmi celles proposées.</p>
 
                     <div class="ballot-choices">
-
-                        <label class="ballot-choice">
-                            <input type="radio" name="voteChoice" value="Liste A">
-                            <span class="ballot-choice-body">
-                                <strong>Liste A</strong>
-                                <small>Étudiantes et étudiants d'abord</small>
-                            </span>
-                        </label>
-
-                        <label class="ballot-choice">
-                            <input type="radio" name="voteChoice" value="Liste B">
-                            <span class="ballot-choice-body">
-                                <strong>Liste B</strong>
-                                <small>Agir ensemble</small>
-                            </span>
-                        </label>
-
-                        <label class="ballot-choice">
-                            <input type="radio" name="voteChoice" value="Liste C">
-                            <span class="ballot-choice-body">
-                                <strong>Liste C</strong>
-                                <small>Campus durable</small>
-                            </span>
-                        </label>
-
+                        {% for option in choix %}
+                            <label class="ballot-choice">
+                                <input type="radio" name="voteChoice" value="{{ option.idchoix }}">
+                                <span class="ballot-choice-body">
+                                    <strong>{{ option.libelle }}</strong>
+                                </span>
+                            </label>
+                        {% else %}
+                            <p>Aucun choix n'est disponible pour ce scrutin.</p>
+                        {% endfor %}
                     </div>
 
                     <div class="ballot-actions">
@@ -94,7 +79,6 @@
 
                     <div class="ballot-summary">
                         <strong id="ballot-review-name"></strong>
-                        <p id="ballot-review-description"></p>
                     </div>
 
                     <div class="ballot-actions">

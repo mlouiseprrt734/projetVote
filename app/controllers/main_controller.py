@@ -1,5 +1,5 @@
 from flask import jsonify, render_template, abort
-from app.models.organisation_model import Scrutin
+from app.models.organisation_model import Choix, Scrutin
 from app import db
 
 def loginpage():
@@ -49,4 +49,5 @@ def voteballotpage(idscrutin):
     scrutin = db.session.get(Scrutin, idscrutin)
     if scrutin is None:
         abort(404)
-    return render_template("pages/voteballotpage.html", scrutin=scrutin)
+    choix = Choix.query.filter_by(idscrutin=idscrutin).order_by(Choix.idchoix).all()
+    return render_template("pages/voteballotpage.html", scrutin=scrutin, choix=choix)

@@ -22,7 +22,6 @@ function review_choice() {
 
     const label = radio.parentElement;
     document.getElementById("ballot-review-name").textContent = label.querySelector("strong").textContent;
-    document.getElementById("ballot-review-description").textContent = label.querySelector("small").textContent;
 
     show_step(2);
 }
