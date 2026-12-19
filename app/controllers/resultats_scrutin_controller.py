@@ -2,8 +2,7 @@
 from flask import render_template, abort, session, redirect, url_for
 
 from app import db
-from app.models.organisation_model import Scrutin
-from app.models.scrutin_model import Participation
+from app.models.scrutin_model import Scrutin, Participation
 from app.models.vote_model import Resultat
 from app.controllers.vote_controller import scrutin_ouvert
 
@@ -32,11 +31,6 @@ def afficher_mes_scrutins():
 
 
 def resultats_publies(idscrutin):
-    """Résultats publiés par les vérificateurs (table Resultat), triés par voix.
-
-    Les bulletins sont chiffrés : on ne peut plus les compter pendant le vote.
-    Les résultats n'existent qu'après la clôture et le dépouillement.
-    """
     lignes = Resultat.query.filter_by(idscrutin=idscrutin).all()
     listes = sorted((r for r in lignes if r.idchoix is not None), key=lambda r: (-r.voix, r.idchoix))
     blancs = sum(r.voix for r in lignes if r.idchoix is None and r.libelle == "Blanc")
@@ -92,7 +86,7 @@ def afficher_resultats_scrutin(idscrutin):
         if total_inscrits else 0
     )
 
-    # Pas de résultats en temps réel : rien avant la clôture et la publication.
+    #Pas de resultats en temps reel : rien avant la cloture et la publication.
     resultats = {"publie": False, "resultats": [], "total_bulletins": 0, "blancs": 0, "nuls": 0}
     if not scrutin_ouvert(scrutin):
         resultats = resultats_publies(idscrutin)

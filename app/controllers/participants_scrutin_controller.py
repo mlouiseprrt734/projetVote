@@ -2,7 +2,7 @@ from flask import render_template, request, redirect, url_for, abort, flash
 
 from app import db
 from app.models.electeurs_model import Electeur
-from app.models.organisation_model import Scrutin
+from app.models.scrutin_model import Scrutin
 from app.models.scrutin_model import Participation
 
 
