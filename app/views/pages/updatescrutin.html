@@ -42,7 +42,7 @@
                 <div>
                     <label for="lieux" class="formtxt">Sélectionnez un ou plusieurs lieux <span class="obligatoire">*</span></label>
                     <select id="lieux" class="formtxt" name="lieux" multiple size="5" required>
-                        {% for lieu in lieu %}
+                        {% for lieu in lieux %}
                             <option value="{{ lieu.idlieu }}" {% if lieu.idlieu in lieux_selectionnes %}selected{% endif %}>{{ lieu.nom }}</option>
                         {% endfor %}
                     </select>
