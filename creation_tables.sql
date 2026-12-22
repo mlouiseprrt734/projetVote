@@ -46,6 +46,8 @@ CREATE TABLE Lieu (
     idLieu INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     nom VARCHAR(50),
     codePostal VARCHAR(50) NOT NULL,
+    longitude NUMERIC(9,6),
+    latitude NUMERIC(9,6),
     CONSTRAINT fk_lieu_ville
         FOREIGN KEY (codePostal) REFERENCES Ville(codePostal)
 );
