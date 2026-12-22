@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8">
+        <title>Vérifier mon reçu - Vote U</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='resultats.css') }}">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <script type="module" src="{{ url_for('static', filename='verifier_recu.js') }}"></script>
+    </head>
+    <body>
+        <div class="containerlogin">
+            <div class="topbar">
+                <a class="backbtn" href="{{ url_for('main.homepage') }}">← Accueil</a>
+                <img class="logovoteapp" src="{{ url_for('static', filename='media/logovote.jpg') }}" alt="Logo Vote U">
+            </div>
+
+            <h1 class="logintitle1">Vérifier mon reçu</h1>
+            <p class="logintxt1">Collez le reçu affiché après votre vote pour vérifier que votre bulletin est bien dans l'urne et qu'il n'a pas été modifié.</p>
+
+            {% if scrutins %}
+            <form id="form-recu" class="recu-formulaire">
+                <label for="scrutin">Scrutin</label>
+                <select id="scrutin" required>
+                    {% for s in scrutins %}
+                    <option value="{{ s.idscrutin }}">{{ s.type }}</option>
+                    {% endfor %}
+                </select>
+
+                <label for="recu">Reçu</label>
+                <textarea id="recu" rows="3" required spellcheck="false" autocomplete="off" placeholder="64 caractères (chiffres et lettres a à f)"></textarea>
+
+                <button type="submit" class="buttonpasskey">Vérifier</button>
+            </form>
+            {% else %}
+            <p class="resultats-attente">Aucun scrutin n'a encore d'urne à vérifier.</p>
+            {% endif %}
+
+            <div id="resultat-recu" class="recu-resultat" aria-live="polite" hidden></div>
+
+            <div class="infobulle">
+                <p>La vérification se fait sur votre téléphone : la page télécharge l'urne entière, publique et chiffrée, et y cherche votre reçu. Votre reçu n'est jamais envoyé au serveur.</p>
+            </div>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "idscrutin": 1,
+  "titre": "Conseil étudiant",
+  "inscrits": 1,
+  "emargements": 1,
+  "bulletins": 1,
+  "resultats": [
+    {
+      "idchoix": 1,
+      "libelle": "Liste A",
+      "voix": 0
+    },
+    {
+      "idchoix": 2,
+      "libelle": "Liste B",
+      "voix": 1
+    },
+    {
+      "idchoix": 3,
+      "libelle": "Liste C",
+      "voix": 0
+    },
+    {
+      "idchoix": null,
+      "libelle": "Blanc",
+      "voix": 0
+    },
+    {
+      "idchoix": null,
+      "libelle": "Nul",
+      "voix": 0
+    }
+  ],
+  "empreinte_registre": "73a03e65573b77f099eef1e3ee2c2f9f340976d37b48e5263595a74f5f8a5fb4"
+}

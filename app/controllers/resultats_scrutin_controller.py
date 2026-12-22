@@ -2,8 +2,9 @@
 from flask import render_template, abort, session, redirect, url_for
 
 from app import db
-from app.models.scrutin_model import Scrutin
-from app.models.scrutin_model import Bulletin, Choix, Participation
+from app.models.scrutin_model import Scrutin, Participation
+from app.models.vote_model import Resultat
+from app.controllers.vote_controller import scrutin_ouvert
 
 
 def afficher_mes_scrutins():
@@ -27,6 +28,29 @@ def afficher_mes_scrutins():
         "pages/scrutins_perso.html",
         scrutins=scrutins
     )
+
+
+def resultats_publies(idscrutin):
+    lignes = Resultat.query.filter_by(idscrutin=idscrutin).all()
+    listes = sorted((r for r in lignes if r.idchoix is not None), key=lambda r: (-r.voix, r.idchoix))
+    blancs = sum(r.voix for r in lignes if r.idchoix is None and r.libelle == "Blanc")
+    nuls = sum(r.voix for r in lignes if r.idchoix is None and r.libelle == "Nul")
+    exprimes = sum(r.voix for r in listes)
+    resultats = [
+        {
+            "libelle": r.libelle,
+            "voix": r.voix,
+            "pourcentage": round(r.voix / exprimes * 100, 1) if exprimes else 0,
+        }
+        for r in listes
+    ]
+    return {
+        "publie": bool(lignes),
+        "resultats": resultats,
+        "total_bulletins": exprimes + blancs + nuls,
+        "blancs": blancs,
+        "nuls": nuls,
+    }
 
 
 def afficher_resultats_scrutin(idscrutin):
@@ -62,111 +86,18 @@ def afficher_resultats_scrutin(idscrutin):
         if total_inscrits else 0
     )
 
-    resultats = []
-    total_bulletins = 0
-
-    if scrutin.statut == "Terminé":
-        choix_comptes = (
-            db.session.query(
-                Choix.idchoix,
-                Choix.libelle,
-                db.func.count(Bulletin.idbulletin).label("voix")
-            )
-            .outerjoin(Bulletin, db.and_(
-                Bulletin.idchoix == Choix.idchoix,
-                Bulletin.idscrutin == Choix.idscrutin
-            ))
-            .filter(Choix.idscrutin == idscrutin)
-            .group_by(Choix.idchoix, Choix.libelle)
-            .order_by(Choix.idchoix)
-            .all()
-        )
-
-        total_bulletins = sum(voix for _, _, voix in choix_comptes)
-
-        for idchoix, libelle, voix in choix_comptes:
-            pourcentage = (
-                round(voix / total_bulletins * 100, 1)
-                if total_bulletins else 0
-            )
-
-            resultats.append({
-                "libelle": libelle,
-                "voix": voix,
-                "pourcentage": pourcentage
-            })
+    #Pas de resultats en temps reel : rien avant la cloture et la publication.
+    resultats = {"publie": False, "resultats": [], "total_bulletins": 0, "blancs": 0, "nuls": 0}
+    if not scrutin_ouvert(scrutin):
+        resultats = resultats_publies(idscrutin)
 
     return render_template(
         "pages/resultats_scrutin.html",
         scrutin=scrutin,
-        resultats=resultats,
-        total_bulletins=total_bulletins,
+        en_cours=scrutin_ouvert(scrutin),
         total_inscrits=total_inscrits,
         nb_votants=nb_votants,
         taux_participation=taux_participation,
-        url_retour=url_for("main.resultspage")
-    )
-
-
-def afficher_resultats_organisateur(idscrutin):
-    scrutin = db.session.get(Scrutin, idscrutin)
-
-    if scrutin is None:
-        abort(404)
-
-    total_inscrits = Participation.query.filter_by(
-        idscrutin=idscrutin
-    ).count()
-
-    nb_votants = Participation.query.filter_by(
-        idscrutin=idscrutin,
-        avote=True
-    ).count()
-
-    taux_participation = (
-        round(nb_votants / total_inscrits * 100, 1)
-        if total_inscrits else 0
-    )
-
-    choix_comptes = (
-        db.session.query(
-            Choix.idchoix,
-            Choix.libelle,
-            db.func.count(Bulletin.idbulletin).label("voix")
-        )
-        .outerjoin(Bulletin, db.and_(
-            Bulletin.idchoix == Choix.idchoix,
-            Bulletin.idscrutin == Choix.idscrutin
-        ))
-        .filter(Choix.idscrutin == idscrutin)
-        .group_by(Choix.idchoix, Choix.libelle)
-        .order_by(Choix.idchoix)
-        .all()
-    )
-
-    total_bulletins = sum(voix for _, _, voix in choix_comptes)
-
-    resultats = []
-
-    for idchoix, libelle, voix in choix_comptes:
-        pourcentage = (
-            round(voix / total_bulletins * 100, 1)
-            if total_bulletins else 0
-        )
-
-        resultats.append({
-            "libelle": libelle,
-            "voix": voix,
-            "pourcentage": pourcentage
-        })
-
-    return render_template(
-        "pages/resultats_scrutin.html",
-        scrutin=scrutin,
-        resultats=resultats,
-        total_bulletins=total_bulletins,
-        total_inscrits=total_inscrits,
-        nb_votants=nb_votants,
-        taux_participation=taux_participation,
-        url_retour=url_for("main.detailscrutin", idscrutin=idscrutin)
+        url_retour=url_for("main.resultspage"),
+        **resultats
     )
