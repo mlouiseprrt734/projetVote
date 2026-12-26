@@ -17,6 +17,7 @@ bp.add_url_rule("/creationscrutin","creationscrutin",organisation_controller.cre
 bp.add_url_rule("/updatescrutin/<int:idscrutin>", "updatescrutin", organisation_controller.updatescrutin, methods=["GET", "POST"])
 
 bp.add_url_rule("/RGPDpage", "RGPDpage", main_controller.RGPDpage)
+bp.add_url_rule("/parametrescrutin/<int:idscrutin>", "parametrescrutin", organisation_controller.updatescrutin, methods=["GET", "POST"])
 bp.add_url_rule("/resultspage", "resultspage",  resultats_scrutin_controller.afficher_mes_scrutins,methods=["GET"])
 bp.add_url_rule("/electeurs","electeurs", electeurs_controller.get_electeurs,methods=["GET"])
 
@@ -31,15 +32,15 @@ bp.add_url_rule("/detailscrutin/<int:idscrutin>/electeurs", "afficher_participan
 
 #contrôle de présence (un scrutin à la fois)
 bp.add_url_rule("/presence-control/<int:idscrutin>", "presence_control", main_controller.presence_control)
+bp.add_url_rule("/verify-presence", "verify_presence", presence_control_controller.verify_presence, methods=["POST"])
+
 #résultats d'un scrutin pour l'électeur (publiés après dépouillement)
 bp.add_url_rule("/scrutins-perso/<int:idscrutin>/resultats","resultats_electeur",resultats_scrutin_controller.afficher_resultats_scrutin,methods=["GET"])
 
-#routes pour le contrôle de présence
-#bp.add_url_rule("/presence-control", "presence_control", main_controller.presence_control)
-bp.add_url_rule("/verify-presence", "verify_presence", presence_control_controller.verify_presence, methods=["POST"])
-
 #route pour l'affichage du code TOTP
 bp.add_url_rule("/displayTOTP", "displayTOTP", main_controller.displayTOTP)
+#route pour le TOTP
+bp.add_url_rule("/totp", "totp", totp_controller.get_totp)
 
 #routes pour l'authentification par passkey
 bp.add_url_rule("/register/begin", "register_begin", auth_controller.register_begin, methods=["POST"])

@@ -5,8 +5,10 @@
         <title>Page d'organisation du scrutin</title>
         <link rel="stylesheet" href="{{ url_for('static', filename='style.css')}}">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="icon" type="image/png" href="{{ url_for('static', filename='media/logovoteblanc.png') }}">
     </head>
     <body>
+        {% include "partials/sidenav.html" %}
         <div class="organisationcontainer">
             <div class="topbar">
                 <a class="backbtn" href="{{ url_for('main.organisationpage') }}">← Retour</a>
@@ -39,5 +41,6 @@
                 <a href="{{ url_for('main.updatescrutin', idscrutin=scrutin.idscrutin) }}"><img src="../../static/media/rouedentee.png" style="background-color: #72f78b;">Modifier les paramètres</a>
             </div>
         </div>
+        {% include "partials/site_footer.html" %}
     </body>
 </html>

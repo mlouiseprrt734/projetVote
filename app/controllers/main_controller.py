@@ -1,5 +1,6 @@
-from flask import jsonify, render_template, abort
+from flask import jsonify, render_template, abort, redirect, session, url_for
 from app.models.scrutin_model import Choix, Scrutin
+from app.models.electeurs_model import Electeur
 from app import db
 
 def loginpage():
@@ -12,7 +13,16 @@ def homepage():
     return render_template("pages/homepage.html")
 
 def navigation():
-    return render_template("pages/navigation.html")
+    idelecteur = session.get("idelecteur")
+    if idelecteur is None:
+        return redirect(url_for("main.loginpage"))
+
+    electeur = db.session.get(Electeur, idelecteur)
+    if electeur is None:
+        session.pop("idelecteur", None)
+        return redirect(url_for("main.loginpage"))
+
+    return render_template("pages/navigation.html", prenom=electeur.prenom)
 
 def ballotpage():
     scrutins = Scrutin.query.order_by(Scrutin.dateouverture).all()

@@ -5,18 +5,20 @@
         <title>Page d'organisation du scrutin</title>
         <link rel="stylesheet" href="{{ url_for('static', filename='style.css')}}">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="icon" type="image/png" href="{{ url_for('static', filename='media/logovoteblanc.png') }}">
     </head>
     <body>
-        <div class="organisationcontainer">
+        {% include "partials/sidenav.html" %}
+        <div class="organisationcontainer scrutin-form-page">
             <div class="topbar">
                 <a class="backbtn" href="{{ url_for('main.detailscrutin', idscrutin=scrutin.idscrutin) }}">← Retour</a>
                 <img class="logovoteapp" src="../static/media/logovote.jpg" alt="image d'une main plaçant un vote dans une urne">
             </div>
-            <div class="topbar">
+            <div class="topbar scrutin-form-heading">
                 <button class="btnsave" type="submit" form="formscrutin">Enregistrer</button>
                 <h1 class="logintitle1">Paramètres</h1>
             </div>
-            <form action="{{ url_for('main.updatescrutin', idscrutin=scrutin.idscrutin) }}" method="post" class="formscrutin" id="formscrutin">
+            <form action="{{ url_for('main.updatescrutin', idscrutin=scrutin.idscrutin) }}" method="post" class="formscrutin scrutin-form" id="formscrutin">
                 <h4>Informations générales</h4>
                 <div>
                     <label for="type" class="formtxt">Nom du scrutin <span class="obligatoire">*</span></label>
@@ -25,7 +27,7 @@
 
                 <h4>Dates</h4>
                 {% if erreur %}
-                    <p style="color: red; font-weight: 500; font-size: 10px;">Erreur : {{ erreur }}</p>
+                    <p class="erreur" role="alert">Erreur : {{ erreur }}</p>
                 {% endif %}
                 <div class="dates">
                     <div>
@@ -57,5 +59,6 @@
                 </div>
             </form>
         </div>
+        {% include "partials/site_footer.html" %}
     </body>
 </html>

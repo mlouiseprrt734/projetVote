@@ -4,10 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projet Vote - Code temporaire</title>
-    <link rel="stylesheet" href="/static/style_displayTOTP.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='media/logovoteblanc.png') }}">
   </head>
 
-  <body>
+  <body class="totp-page">
+    {% include "partials/sidenav.html" %}
     <div class="vote-container">
 
       <h1>Vote électronique</h1>
@@ -45,6 +47,7 @@
 
     </div>
 
+    {% include "partials/site_footer.html" %}
     <script src="/static/displayTOTP_server.js"></script>
   </body>
 </html>

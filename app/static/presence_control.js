@@ -21,7 +21,8 @@ document.getElementById('presence-control-form').addEventListener('submit', asyn
                 body: JSON.stringify({
                     code: codeValue,
                     latitude: position.coords.latitude,
-                    longitude: position.coords.longitude
+                    longitude: position.coords.longitude,
+                    idscrutin: Number(document.getElementById('presence-control-form').dataset.scrutinId)
                 })
             });
 
