@@ -34,8 +34,6 @@ bp.add_url_rule("/detailscrutin/<int:idscrutin>/electeurs", "afficher_participan
 bp.add_url_rule("/presence-control/<int:idscrutin>", "presence_control", main_controller.presence_control)
 bp.add_url_rule("/verify-presence", "verify_presence", presence_control_controller.verify_presence, methods=["POST"])
 
-# Afficher les résultats d'un scrutin
-bp.add_url_rule("/detailscrutin/<int:idscrutin>/resultats","afficher_resultats_scrutin",resultats_scrutin_controller.afficher_resultats_organisateur,methods=["GET"])
 #résultats d'un scrutin pour l'électeur (publiés après dépouillement)
 bp.add_url_rule("/scrutins-perso/<int:idscrutin>/resultats","resultats_electeur",resultats_scrutin_controller.afficher_resultats_scrutin,methods=["GET"])
 
