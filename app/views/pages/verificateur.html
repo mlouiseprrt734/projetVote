@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8">
+        <title>Espace vérificateur - Vote U</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='resultats.css') }}">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <script type="module" src="{{ url_for('static', filename='verificateur.js') }}"></script>
+    </head>
+    <body>
+        <div class="containerlogin">
+            <div class="topbar">
+                <a class="backbtn" href="{{ url_for('main.homepage') }}">← Accueil</a>
+                <img class="logovoteapp" src="{{ url_for('static', filename='media/logovote.jpg') }}" alt="Logo Vote U">
+            </div>
+
+            <h1 class="logintitle1">Espace vérificateur</h1>
+            <p class="logintxt1">Après la clôture, réunissez-vous devant cet ordinateur. Chaque vérificateur dépose le fichier de sa part de clé, puis lancez le dépouillement.</p>
+
+            {% if scrutins %}
+            <form id="form-depouillement" class="recu-formulaire">
+                <label for="scrutin">Scrutin</label>
+                <select id="scrutin" required>
+                    {% for s in scrutins %}
+                    <option value="{{ s.idscrutin }}">{{ s.titre }}{% if s.ouvert %} (en cours){% endif %}</option>
+                    {% endfor %}
+                </select>
+
+                <label for="parts">Parts de clé des vérificateurs</label>
+                <input type="file" id="parts" accept=".json,application/json" multiple required>
+                <ul id="liste-parts" class="verif-liste"></ul>
+
+                <button type="submit" class="buttonpasskey">Dépouiller</button>
+            </form>
+            {% else %}
+            <p class="resultats-attente">Aucun scrutin n'a encore de clés : faites d'abord la cérémonie des clés.</p>
+            {% endif %}
+
+            <section id="zone-controles" hidden>
+                <h2 class="resultats-titre">Contrôles</h2>
+                <ul id="liste-controles" class="verif-liste"></ul>
+            </section>
+
+            <div id="message" class="recu-resultat" aria-live="polite" hidden></div>
+
+            <section id="zone-resultats" hidden>
+                <h2 class="resultats-titre" id="titre-resultats"></h2>
+                <ol class="resultats-liste" id="liste-resultats"></ol>
+                <dl class="resultats-chiffres resultats-secondaires">
+                    <div><dt>Bulletins</dt><dd id="nb-bulletins"></dd></div>
+                    <div><dt>Blancs</dt><dd id="nb-blancs"></dd></div>
+                    <div><dt>Nuls</dt><dd id="nb-nuls"></dd></div>
+                </dl>
+                <button type="button" class="buttonpasskey" id="publier">Publier les résultats</button>
+            </section>
+
+            <div class="infobulle">
+                <p>La clé est reconstituée dans ce navigateur et n'est jamais envoyée au serveur. Pour publier, la page prouve au serveur qu'elle a toutes les parts, sans les transmettre.</p>
+            </div>
+        </div>
+    </body>
+</html>

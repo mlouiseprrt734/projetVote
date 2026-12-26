@@ -2,28 +2,20 @@ from flask import render_template, request, redirect, url_for, abort
 from app import db
 from app.models.autorise import Autorise
 from app.models.lieu_model import Lieu
-from app.models.scrutin_model import Scrutin
-from app.models.scrutin_model import Scrutin
+from app.models.scrutin_model import Scrutin, Participation
 from app.models.electeurs_model import Electeur
-from app.models.scrutin_model import Participation, Choix, Bulletin
 from datetime import date
 
 def organisationpage():
     scrutins = Scrutin.query.order_by(Scrutin.dateouverture.desc()).all()
     return render_template("pages/organisationpage.html", scrutins=scrutins)
 
-# def detailscrutin(idscrutin):
-#     scrutin = db.session.get(Scrutin, idscrutin)
-#     if scrutin is None:
-#         abort(404)
-#     return render_template("pages/detailscrutin.html", scrutin=scrutin)
-
 def detailscrutin(idscrutin):
     scrutin = db.session.get(Scrutin, idscrutin)
     if scrutin is None:
         abort(404)
 
-    #recup électeurs
+    # électeurs inscrits (les lieux sont lus dans le gabarit via scrutin.lieux)
     participations = (
         Participation.query
         .join(Electeur)
@@ -32,28 +24,7 @@ def detailscrutin(idscrutin):
         .all()
     )
 
-    #recup les bulletins dde la bdd
-    bulletins = (
-        db.session.query(Bulletin, Choix.libelle)
-        .join(Choix, db.and_(
-                Bulletin.idchoix == Choix.idchoix,
-                Bulletin.idscrutin == Choix.idscrutin
-            )
-        )
-        .filter(Bulletin.idscrutin == idscrutin)
-        .all()
-    )
-
-    return render_template(
-        "pages/detailscrutin.html", scrutin=scrutin, participations=participations, bulletins=bulletins)
-
-    lieux = (
-      db.session.query(Lieu)
-      .join(Autorise, Lieu.idlieu == Autorise.idlieu)
-      .filter(Autorise.idscrutin == idscrutin)
-      .all()
-    )
-    return render_template("pages/detailscrutin.html", scrutin=scrutin, lieux=lieux)
+    return render_template("pages/detailscrutin.html", scrutin=scrutin, participations=participations)
 
 def creationscrutin():
     lieux = Lieu.query.order_by(Lieu.nom).all()
@@ -123,7 +94,7 @@ def updatescrutin(idscrutin):
             ids_lieux = {int(value) for value in request.form.getlist("lieux")}
         except ValueError:
             return render_template(
-                "pages/parametrescrutin.html",
+                "pages/updatescrutin.html",
                 scrutin=scrutin,
                 lieux=lieux,
                 lieux_selectionnes=lieux_selectionnes,
@@ -132,7 +103,7 @@ def updatescrutin(idscrutin):
 
         if not ids_lieux:
             return render_template(
-                "pages/parametrescrutin.html",
+                "pages/updatescrutin.html",
                 scrutin=scrutin,
                 lieux=lieux,
                 lieux_selectionnes=set(),
@@ -143,7 +114,7 @@ def updatescrutin(idscrutin):
         lieux_mis_a_jour = Lieu.query.filter(Lieu.idlieu.in_(ids_lieux)).all()
         if len(lieux_mis_a_jour) != len(ids_lieux):
             return render_template(
-                "pages/parametrescrutin.html",
+                "pages/updatescrutin.html",
                 scrutin=scrutin,
                 lieux=lieux,
                 lieux_selectionnes=lieux_selectionnes,
@@ -155,7 +126,7 @@ def updatescrutin(idscrutin):
 
         if dateouverture > datecloture :
             return render_template(
-                "pages/parametrescrutin.html",
+                "pages/updatescrutin.html",
                 scrutin=scrutin,
                 lieux=lieux,
                 lieux_selectionnes=lieux_selectionnes,
@@ -163,7 +134,7 @@ def updatescrutin(idscrutin):
             )
         elif datecloture < dateouverture :
             return render_template(
-                "pages/parametrescrutin.html",
+                "pages/updatescrutin.html",
                 scrutin=scrutin,
                 lieux=lieux,
                 lieux_selectionnes=lieux_selectionnes,
@@ -179,7 +150,7 @@ def updatescrutin(idscrutin):
         return redirect(url_for("main.updatescrutin", idscrutin=scrutin.idscrutin))
 
     return render_template(
-        "pages/parametrescrutin.html",
+        "pages/updatescrutin.html",
         scrutin=scrutin,
         lieux=lieux,
         lieux_selectionnes=lieux_selectionnes,

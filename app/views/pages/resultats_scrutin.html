@@ -35,17 +35,13 @@
             <p>{{ nb_votants }} votants sur {{ total_inscrits }} inscrits</p>
         </div>
 
-        <h2 class="titre-resultats">
-            {% if scrutin.statut == 'Terminé' %}
-                Résultats du scrutin
-            {% else %}
-                Résultats en temps réel
-            {% endif %}
-        </h2>
+        <h2 class="titre-resultats">Résultats du scrutin</h2>
 
+        {% if publie %}
         <p class="texte-resultats">
-            {{ total_bulletins }} bulletins enregistrés
+            {{ total_bulletins }} bulletins dépouillés, dont {{ blancs }} blanc(s) et {{ nuls }} nul(s)
         </p>
+        {% endif %}
 
         {% if resultats %}
             <div class="liste-resultats">
@@ -74,7 +70,13 @@
             </div>
         {% else %}
             <div class="message-resultats">
-                Aucun bulletin enregistré pour ce scrutin.
+                {% if en_cours %}
+                    Le scrutin est en cours : les bulletins sont chiffrés et ne seront dépouillés qu'après la clôture.
+                {% elif not publie %}
+                    Le scrutin est clos : les résultats seront affichés dès que les vérificateurs les auront publiés.
+                {% else %}
+                    Aucun choix pour ce scrutin.
+                {% endif %}
             </div>
         {% endif %}
 

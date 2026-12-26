@@ -1,0 +1,12 @@
+SET search_path TO "Vote";
+
+TRUNCATE Urne RESTART IDENTITY;
+DELETE FROM Resultat;
+DELETE FROM CleScrutin;
+UPDATE Participation SET aVote = FALSE;
+
+ALTER TABLE Urne DROP COLUMN IF EXISTS jeton;
+ALTER TABLE Urne DROP COLUMN IF EXISTS signature;
+ALTER TABLE CleScrutin DROP COLUMN IF EXISTS cleSignaturePrivee;
+ALTER TABLE CleScrutin DROP COLUMN IF EXISTS cleSignaturePublique;
+ALTER TABLE Participation DROP COLUMN IF EXISTS messageAveugle;

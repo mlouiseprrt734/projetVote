@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8">
+        <title>Résultats - {{ scrutin.type }}</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='resultats.css') }}">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+    </head>
+    <body>
+        <div class="organisationcontainer">
+            <div class="topbar">
+                <a class="backbtn" href="{{ url_for('main.detailscrutin', idscrutin=scrutin.idscrutin) }}">← Retour</a>
+                <img class="logovoteapp" src="{{ url_for('static', filename='media/logovote.jpg') }}" alt="Logo Vote U">
+            </div>
+
+            <h1 class="logintitle1">Résultats</h1>
+            <p class="logintxt1">{{ scrutin.type }}
+                {% if scrutin.dateouverture and scrutin.datecloture %}
+                · du {{ scrutin.dateouverture.strftime('%d/%m/%Y') }} au {{ scrutin.datecloture.strftime('%d/%m/%Y') }}
+                {% endif %}
+            </p>
+
+            {% if etat == "en_cours" %}
+                <div class="resultats-attente">
+                    <strong>Scrutin en cours</strong>
+                    <p>Les résultats ne sont pas consultables pendant le vote. Ils seront affichés après la clôture et le dépouillement par les vérificateurs.</p>
+                </div>
+
+            {% elif etat == "en_attente" %}
+                <div class="resultats-attente">
+                    <strong>En attente du dépouillement</strong>
+                    <p>Le scrutin est clos. Les vérificateurs doivent réunir leurs parts de clé pour déchiffrer et compter les bulletins, puis publier les résultats depuis l'<a href="{{ url_for('main.verificateur') }}">Espace vérificateur</a>.</p>
+                </div>
+                <dl class="resultats-chiffres">
+                    <div><dt>Inscrits</dt><dd>{{ inscrits }}</dd></div>
+                    <div><dt>Votants émargés</dt><dd>{{ emargements }}</dd></div>
+                </dl>
+
+            {% else %}
+                <dl class="resultats-chiffres">
+                    <div><dt>Inscrits</dt><dd>{{ inscrits }}</dd></div>
+                    <div><dt>Votants</dt><dd>{{ emargements }}</dd></div>
+                    <div><dt>Participation</dt><dd>{{ (100 * emargements / inscrits) | round(1) if inscrits else 0 }} %</dd></div>
+                </dl>
+
+                <h2 class="resultats-titre">Suffrages exprimés : {{ exprimes }}</h2>
+                <ol class="resultats-liste">
+                    {% for r in resultats %}
+                    <li>
+                        <div class="resultats-ligne">
+                            <span>{{ r.libelle }}</span>
+                            <span><strong>{{ r.pourcentage }} %</strong> · {{ r.voix }} voix</span>
+                        </div>
+                        <div class="resultats-barre"><span style="width: {{ r.pourcentage }}%"></span></div>
+                    </li>
+                    {% endfor %}
+                </ol>
+
+                <dl class="resultats-chiffres resultats-secondaires">
+                    <div><dt>Bulletins dans l'urne</dt><dd>{{ bulletins }}</dd></div>
+                    <div><dt>Blancs</dt><dd>{{ blancs }}</dd></div>
+                    <div><dt>Nuls</dt><dd>{{ nuls }}</dd></div>
+                </dl>
+
+                {% if empreinte_registre %}
+                <div class="resultats-empreinte">
+                    <p>Empreinte de l'urne dépouillée</p>
+                    <code>{{ empreinte_registre }}</code>
+                    <p>Chaque électeur peut vérifier que son reçu mène à cette empreinte sur la page <a href="{{ url_for('main.verifier_recu') }}#scrutin={{ scrutin.idscrutin }}">Vérifier mon reçu</a>.</p>
+                </div>
+                {% endif %}
+            {% endif %}
+        </div>
+    </body>
+</html>

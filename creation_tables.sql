@@ -26,16 +26,6 @@ CREATE TABLE Choix (
     CONSTRAINT uq_choix_id_scrutin UNIQUE (idChoix, idScrutin)
 );
 
-CREATE TABLE Bulletin (
-    idBulletin INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    vote VARCHAR(50),
-    idChoix INTEGER NOT NULL,
-    idScrutin INTEGER NOT NULL,
-    CONSTRAINT fk_bulletin_choix_scrutin
-        FOREIGN KEY (idChoix, idScrutin)
-        REFERENCES Choix(idChoix, idScrutin)
-);
-
 CREATE TABLE Ville (
     codePostal VARCHAR(50) PRIMARY KEY,
     nomVille VARCHAR(50)
@@ -56,8 +46,8 @@ CREATE TABLE Lieu (
     idLieu INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     nom VARCHAR(50),
     codePostal VARCHAR(50) NOT NULL,
-    latitude NUMERIC(9,6),
     longitude NUMERIC(9,6),
+    latitude NUMERIC(9,6),
     CONSTRAINT fk_lieu_ville
         FOREIGN KEY (codePostal) REFERENCES Ville(codePostal)
 );
@@ -82,4 +72,44 @@ CREATE TABLE webauthn_credentials (
     last_used_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_webauthn_electeur
         FOREIGN KEY (idelecteur) REFERENCES Electeur(idElecteur) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS CleScrutin (
+    idScrutin INTEGER PRIMARY KEY,
+    cleBulletinPublique BYTEA NOT NULL,
+    nombreVerificateurs INTEGER NOT NULL,
+    cleBulletinPriveePubliee BYTEA,
+    empreinteRegistre BYTEA,
+    CONSTRAINT fk_clescrutin_scrutin
+        FOREIGN KEY (idScrutin) REFERENCES Scrutin(idScrutin)
+);
+
+CREATE TABLE IF NOT EXISTS Urne (
+    position BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    idScrutin INTEGER NOT NULL,
+    bulletinChiffre BYTEA NOT NULL,
+    empreintePrecedente BYTEA NOT NULL,
+    empreinte BYTEA NOT NULL UNIQUE,
+    CONSTRAINT fk_urne_scrutin
+        FOREIGN KEY (idScrutin) REFERENCES Scrutin(idScrutin)
+);
+
+CREATE OR REPLACE FUNCTION urne_ajout_seul() RETURNS trigger AS $$
+BEGIN
+    RAISE EXCEPTION 'L''urne est en ajout seul : modification ou suppression interdite';
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS trg_urne_ajout_seul ON Urne;
+CREATE TRIGGER trg_urne_ajout_seul
+    BEFORE UPDATE OR DELETE ON Urne
+    FOR EACH ROW EXECUTE FUNCTION urne_ajout_seul();
+
+CREATE TABLE IF NOT EXISTS Resultat (
+    idScrutin INTEGER NOT NULL,
+    libelle VARCHAR(100) NOT NULL,
+    idChoix INTEGER,
+    voix INTEGER NOT NULL,
+    PRIMARY KEY (idScrutin, libelle),
+    CONSTRAINT fk_resultat_scrutin
+        FOREIGN KEY (idScrutin) REFERENCES Scrutin(idScrutin)
 );

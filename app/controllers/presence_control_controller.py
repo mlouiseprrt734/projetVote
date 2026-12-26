@@ -1,12 +1,15 @@
 import hmac
 import math
-from flask import has_request_context, jsonify, request
+import time
+from flask import has_request_context, jsonify, request, session
 from app import db
 from app.controllers.totp_controller import generate_totp, get_totp_secret
 from app.models.autorise import Autorise
 from app.models.lieu_model import Lieu
 
 MAX_VOTING_RADIUS_METERS = 100
+# Délai pour voter après la preuve de présence (secondes)
+DUREE_PREUVE_PRESENCE = 180
 
 ##Contrôle de présence##
 def verify_presence():
@@ -39,6 +42,9 @@ def verify_presence():
             "error": "Vous n'êtes pas connecté au réseau Wifi de votre lieu de vote."
         }), 400
 
+    # Les trois contrôles ont réussi : la preuve est gardée en session, le temps de voter
+    # (vote_controller.voter la consomme).
+    session["presence_validee_jusqua"] = int(time.time()) + DUREE_PREUVE_PRESENCE
     return jsonify({"message": "Votre présence a bien été confirmée."}), 200
 
 
