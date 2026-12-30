@@ -9,6 +9,7 @@
         <script type="module" src="{{ url_for('static', filename='verificateur.js') }}"></script>
     </head>
     <body>
+        {% include "partials/sidenav.html" %}
         <div class="containerlogin">
             <div class="topbar">
                 <a class="backbtn" href="{{ url_for('main.homepage') }}">← Accueil</a>
@@ -59,5 +60,6 @@
                 <p>La clé est reconstituée dans ce navigateur et n'est jamais envoyée au serveur. Pour publier, la page prouve au serveur qu'elle a toutes les parts, sans les transmettre.</p>
             </div>
         </div>
+        {% include "partials/site_footer.html" %}
     </body>
 </html>

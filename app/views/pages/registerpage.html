@@ -2,11 +2,13 @@
 <html lang="fr">
     <head>
         <meta charset="utf-8">
-        <title>Inscription - Passkey</title>
+        <title>Page d'inscription</title>
         <link rel="stylesheet" href="{{ url_for('static', filename='style.css')}}">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="icon" type="image/png" href="{{ url_for('static', filename='media/logovoteblanc.png') }}">
     </head>
     <body>
+        {% include "partials/sidenav.html" %}
         <div class="containerlogin">
             <div class="topbar">
                 <a class="backbtn" href="{{ url_for('main.homepage') }}">🠔 Retour</a>
@@ -29,6 +31,7 @@
                 <p class="txtinfo">Votre passkey restera sécurisée et liée à votre appareil.</p>
             </div>
         </div>
+        {% include "partials/site_footer.html" %}
         <script src="{{ url_for('static', filename='auth_register.js') }}"></script>
     </body>
 </html>

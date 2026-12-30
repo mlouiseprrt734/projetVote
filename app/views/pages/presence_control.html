@@ -5,8 +5,10 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Contrôle de présence</title>
         <link rel="stylesheet" href="{{ url_for('static', filename='style.css')}}">
+        <link rel="icon" type="image/png" href="{{ url_for('static', filename='media/logovoteblanc.png') }}">
     </head>
     <body>
+        {% include "partials/sidenav.html" %}
         <div class="containerlogin">
             <div class="topbar">
                 <a class="backbtn" href="{{ url_for('main.homepage') }}">Déconnexion</a>
@@ -18,14 +20,12 @@
             <p class="logintxt1"><strong>Etape 2 :</strong> Connectez-vous au réseau Wifi de votre lieu de vote.</p>
             <p class="logintxt1"><strong>Etape 3 :</strong> Saisissez le code affiché sur le lieu de vote pour accéder au scrutin.</p>
 
-            <div class="presence-number-container">
-                <div class="presence-number-circle">1234</div>
-            </div>
-
-            <form id="presence-control-form" data-vote-url="{{ url_for('main.voteballotpage', idscrutin=scrutin.idscrutin)}}">
+            <form id="presence-control-form"
+                  data-scrutin-id="{{ scrutin.idscrutin }}"
+                  data-vote-url="{{ url_for('main.voteballotpage', idscrutin=scrutin.idscrutin)}}">
                 <div class="form-group">
                     <label for="code">Code de présence <span>*</span></label>
-                    <input type="text" id="code" name="code" placeholder="Ex. 7K3M9">
+                    <input type="text" id="code" name="code" inputmode="numeric" maxlength="6" placeholder="Code à 6 chiffres">
                 </div>
 
                 <button type="submit" class="buttonpasskey">Vérifier la présence</button>
@@ -39,6 +39,7 @@
             </div>
         </div>
 
+        {% include "partials/site_footer.html" %}
         <script src="{{ url_for('static', filename='presence_control.js') }}"></script>
     </body>
 </html>

@@ -6,8 +6,10 @@
     <title>Électeurs - {{ scrutin.type }}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='media/logovoteblanc.png') }}">
 </head>
 <body>
+    {% include "partials/sidenav.html" %}
     <div class="organisationcontainer">
         <div class="topbar">
             <a class="backbtn" href="{{ url_for('main.detailscrutin', idscrutin=scrutin.idscrutin) }}">← Retour</a>
@@ -162,5 +164,6 @@
             });
         });
     </script>
+    {% include "partials/site_footer.html" %}
 </body>
 </html>

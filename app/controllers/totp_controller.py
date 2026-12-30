@@ -30,6 +30,18 @@ def generate_totp(secret, current_time=None):
     return str(number % 1000000).zfill(6)
 
 
+def get_totp_secret():
+    try:
+        secret = bytes.fromhex(os.environ.get("TOTP_SECRET_HEX", ""))
+    except ValueError as error:
+        raise ValueError("Clé secrète invalide") from error
+
+    if len(secret) < 32:
+        raise ValueError("Clé secrète non configurée")
+
+    return secret
+
+
 # Récupérer le code TOTP pour l'affichage
 def get_totp():
 
@@ -40,14 +52,10 @@ def get_totp():
     if request.remote_addr not in ("127.0.0.1", "::1"):
         return jsonify({"error": "Accès local uniquement"}), 403
 
-    # Récupérer la clé secrète
     try:
-        secret = bytes.fromhex(os.environ.get("TOTP_SECRET_HEX", ""))
-    except ValueError:
-        return jsonify({"error": "Clé secrète invalide"}), 503
-
-    if len(secret) < 32:
-        return jsonify({"error": "Clé secrète non configurée"}), 503
+        secret = get_totp_secret()
+    except ValueError as error:
+        return jsonify({"error": str(error)}), 503
 
     # Générer le code et calculer le temps restant
     now = int(time.time())

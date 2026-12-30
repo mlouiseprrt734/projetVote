@@ -5,11 +5,12 @@
         <title>Page d'organisation du scrutin</title>
         <link rel="stylesheet" href="{{ url_for('static', filename='style.css')}}">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="icon" type="image/png" href="{{ url_for('static', filename='media/logovoteblanc.png') }}">
     </head>
     <body>
+        {% include "partials/sidenav.html" %}
         <div class="organisationcontainer">
             <div class="topbar">
-                <a class="backbtn" href="{{ url_for('main.homepage') }}">Déconnexion</a>
                 <img class="logovoteapp" src="../static/media/logovote.jpg" alt="image d'une main plaçant un vote dans une urne">
             </div>
             <h1 class="logintitle1">Espace organisateur</h1>
@@ -42,5 +43,6 @@
                 {% endfor %}
             </div>
         </div>
+        {% include "partials/site_footer.html" %}
     </body>
 </html>

@@ -1,7 +1,13 @@
+import hmac
 import math
 import time
-from flask import has_request_context, request, jsonify, session
+from flask import has_request_context, jsonify, request, session
+from app import db
+from app.controllers.totp_controller import generate_totp, get_totp_secret
+from app.models.autorise import Autorise
+from app.models.lieu_model import Lieu
 
+MAX_VOTING_RADIUS_METERS = 100
 # Délai pour voter après la preuve de présence (secondes)
 DUREE_PREUVE_PRESENCE = 180
 
@@ -10,7 +16,15 @@ def verify_presence():
     if not has_request_context():
         return jsonify({"error": "Erreur"}), 400
 
-    if not is_code_valid():
+    try:
+        code_valid = is_code_valid()
+    except ValueError as error:
+        return jsonify({
+            "success": False,
+            "error": str(error)
+        }), 503
+
+    if not code_valid:
         return jsonify({
             "success": False, 
             "error": "Code invalide."
@@ -37,33 +51,34 @@ def verify_presence():
 
 ##Code TOTP##
 def is_code_valid():
-    data = request.get_json()
+    data = request.get_json(silent=True)
 
-    if (not data) or ('code' not in data):
+    if not isinstance(data, dict) or 'code' not in data:
         return False
 
     user_code = data['code']
-
-    #à remplacer quand la bdd sera connectée
-    expected_code = "1234"
-
-    if(user_code == expected_code):
-        return True
-    else:
+    if (
+        not isinstance(user_code, str)
+        or len(user_code) != 6
+        or not user_code.isascii()
+        or not user_code.isdigit()
+    ):
         return False
+
+    secret = get_totp_secret()
+    expected_code = generate_totp(secret)
+    return hmac.compare_digest(user_code, expected_code)
 
 
 
 ##Localisation##
-##à supprimer quand la bdd sera connectée
-VOTING_SITE = {
-    "latitude": 44.8075,   
-    "longitude": -0.6026,  
-    "max_radius": 100  
-}
-
 #calcule la distance entre la position de l'électeur et celle du site avec la Haversine Formula
 def get_distance(lat_user, lon_user, lat_site, lon_site):
+    lat_user = float(lat_user)
+    lon_user = float(lon_user)
+    lat_site = float(lat_site)
+    lon_site = float(lon_site)
+
     R = 6371e3 
     phi1 = math.radians(lat_user)
     phi2 = math.radians(lat_site)
@@ -72,29 +87,51 @@ def get_distance(lat_user, lon_user, lat_site, lon_site):
 
     a = (math.sin(d_phi / 2) ** 2 +
          math.cos(phi1) * math.cos(phi2) * math.sin(d_lambda / 2) ** 2)
+    a = min(1.0, max(0.0, a))
     c = 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a))
     
     return R * c
 
-def is_within_voting_radius():
-    data = request.get_json()
 
-    if (not data) or ('latitude' not in data) or ('longitude' not in data):
+
+def is_within_voting_radius():
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict):
         return False
 
-    user_lat = data['latitude']
-    user_lng = data['longitude']
+    try:
+        user_lat = float(data['latitude'])
+        user_lng = float(data['longitude'])
+    except (KeyError, TypeError, ValueError):
+        return False
 
-    distance = get_distance(
-        user_lat, user_lng,
-        #à remplacer quand la bdd sera connectée
-        VOTING_SITE["latitude"], VOTING_SITE["longitude"]
+    scrutin_id = data.get('idscrutin')
+    if (
+        not math.isfinite(user_lat)
+        or not math.isfinite(user_lng)
+        or not -90 <= user_lat <= 90
+        or not -180 <= user_lng <= 180
+        or isinstance(scrutin_id, bool)
+        or not isinstance(scrutin_id, int)
+        or scrutin_id <= 0
+    ):
+        return False
+
+    lieux = (
+        db.session.query(Lieu)
+        .join(Autorise, Lieu.idlieu == Autorise.idlieu)
+        .filter(Autorise.idscrutin == scrutin_id)
+        .all()
     )
 
-    if(distance<=VOTING_SITE["max_radius"]):
-        return True
-    else:
-        return False
+    return any(
+        lieu.latitude is not None
+        and lieu.longitude is not None
+        and get_distance(user_lat, user_lng, lieu.latitude, lieu.longitude)
+        <= MAX_VOTING_RADIUS_METERS
+        for lieu in lieux
+    )
 
 
 ##Connexion réseau

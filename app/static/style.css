@@ -6,10 +6,14 @@ body {
     margin: 0;
     font-family: system-ui, sans-serif;
     background-color: #ffffff;
+    min-height: 100vh;
+    padding: 68px 16px 0;
+    display: flex;
+    flex-direction: column;
 }
 
 /** PARTIE CSS POUR LA PAGE D'ACCUEIL **/
-body > .containerhome {
+.containerhome {
     max-width: 400px;
     margin: 0 auto;
     padding: 32px 25px;
@@ -88,7 +92,7 @@ hr{
 }
 
 /** PARTIE CSS POUR LA PAGE DE CONNEXION **/
-body > .containerlogin {
+.containerlogin {
     max-width: 400px;
     margin: 0 auto;
     padding: 50px 40px;
@@ -179,7 +183,7 @@ body > .containerlogin {
 
 
 /** PARTIE CSS POUR LA PAGE DE NAVIGATION **/
-body > .containernav{
+.containernav{
     max-width: 400px;
     margin: 0 auto;
     padding: 0;
@@ -257,7 +261,7 @@ body > .containernav{
 }
 
 /** PARTIE CSS POUR LA PAGE RGPD **/
-body > .RGPDcontainer {
+.RGPDcontainer {
     max-width: 400px;
     margin: 0 auto;
     padding: 50px 40px;
@@ -272,7 +276,7 @@ body > .RGPDcontainer {
 }
 
 /** PAGE POUR LES ORGANISATEURS **/
-body > .organisationcontainer {
+.organisationcontainer {
     max-width: 400px;
     margin: 0 auto;
     padding: 50px 40px;
@@ -402,7 +406,7 @@ body > .organisationcontainer {
     text-align: left;
 }
 
-.formscrutin select, input, textarea{
+.formscrutin select, .formscrutin input, .formscrutin textarea{
     width: 100%;
     box-sizing: border-box;
     margin-bottom: 10px;
@@ -460,9 +464,17 @@ body > .organisationcontainer {
 /** PARTIE CSS POUR LE MENU DE NAVIGATION **/
 
 .sidetoggle {
-    position: absolute;
+    position: fixed;
+    width: 1px;
+    height: 1px;
+    left: 0;
+    top: 0;
     opacity: 0;
-    pointer-events: none;
+}
+
+.sidetoggle:focus-visible + .sideburger {
+    outline: 3px solid #0b214d;
+    outline-offset: 3px;
 }
 
 .sideburger{
@@ -504,9 +516,8 @@ body > .organisationcontainer {
     top: 0;
     left: 0;
     z-index: 1000;
-    width: 50%;
-    min-width: 240px;
-    max-width: 400px;
+    width: 320px;
+    max-width: 86vw;
     height: 100%;
     overflow-y: auto;
     background-color: #ffffff;
@@ -913,16 +924,815 @@ body:has(.sidetoggle:checked) {
 }
 
 .barre-resultat {
+    display: block;
+    width: 100%;
     height: 10px;
     margin-top: 10px;
     overflow: hidden;
+    border: 0;
+    border-radius: 10px;
+    background: #e7ebf0;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.barre-resultat::-webkit-progress-bar {
     border-radius: 10px;
     background: #e7ebf0;
 }
 
-.barre-resultat span {
-    display: block;
-    height: 100%;
+.barre-resultat::-webkit-progress-value {
     border-radius: 10px;
     background: #ff6900;
+}
+
+.barre-resultat::-moz-progress-bar {
+    border-radius: 10px;
+    background: #ff6900;
+}
+/* Style de la page Mes scrutins */
+.ballot-main {
+    text-align: left;
+    color: #0b214d;
+}
+
+.ballot-heading {
+    margin-top: 20px;
+}
+
+.ballot-heading p, .ballot-scrutin p, .ballot-panel > p {
+    color: #6e7388eb;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Informations du scrutin */
+.ballot-scrutin {
+    background-color: #7c97ce43;
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 10px;
+}
+
+.ballot-scrutin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+}
+
+.ballot-demo-tag {
+    background-color: #dce2c8;
+    border-radius: 6px;
+    padding: 5px;
+}
+
+.ballot-scrutin h2 {
+    font-size: 18px;
+    margin: 15px 0 8px;
+}
+
+.ballot-scrutin p {
+    margin: 0;
+}
+
+/* Etapes du vote */
+.ballot-stepper ol {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 25px 0;
+}
+
+.ballot-stepper li {
+    flex: 1;
+    min-width: 0;
+    padding: 5px 0 10px;
+    border-bottom: 3px solid #ddd;
+    text-align: center;
+    font-size: 11px;
+    color: #6e7388;
+}
+
+.ballot-step-number {
+    display: block;
+    width: 30px;
+    height: 30px;
+    margin: 0 auto 8px;
+    line-height: 30px;
+    border-radius: 50%;
+    background-color: #ddd;
+}
+
+.ballot-stepper .is-current {
+    border-color: #ff8000;
+    font-weight: bold;
+    color: #0b214d;
+}
+
+.is-current .ballot-step-number {
+    background-color: #ff8000;
+    color: white;
+}
+
+.ballot-stepper .is-complete {
+    border-color: #65def1;
+}
+
+.is-complete .ballot-step-number {
+    background-color: #65def1;
+    color: #0b214d;
+}
+
+/* Contenu du vote */
+.ballot-panel[hidden] {
+    display: none;
+}
+
+.ballot-panel h2 {
+    font-size: 20px;
+    margin: 10px 0;
+}
+
+.ballot-step-kicker {
+    color: #ff8000;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.ballot-list-preview {
+    padding: 0;
+    list-style: none;
+}
+
+.ballot-list-preview li, .ballot-choice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.ballot-list-icon {
+    background-color: #65def1;
+    border-radius: 8px;
+    padding: 10px;
+    font-weight: bold;
+}
+
+.ballot-list-preview strong, .ballot-choice strong,
+.ballot-list-preview small, .ballot-choice small {
+    display: block;
+}
+
+.ballot-list-preview small, .ballot-choice small {
+    color: #6e7388;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+/* Selection d'une liste */
+.ballot-choices {
+    padding: 0;
+    margin: 0;
+    border: none;
+}
+
+.ballot-choice {
+    cursor: pointer;
+}
+
+.ballot-choice input {
+    accent-color: #ff8000;
+}
+
+.ballot-choice:hover {
+    background-color: #eaf8fb;
+}
+
+/* Boutons comme sur les autres pages */
+.ballot-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.ballot-actions button,
+.ballot-actions a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 45px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    font-family: inherit;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.ballot-primary {
+    background-color: #ff8000;
+    color: white;
+    border: none;
+}
+
+.ballot-secondary {
+    background-color: white;
+    color: #0b214d;
+    border: 1px solid #0b214d;
+}
+
+.ballot-actions button:hover:not(:disabled),
+.ballot-actions a:hover {
+    transform: scale(1.02);
+}
+
+.ballot-actions button:focus-visible,
+.ballot-actions a:focus-visible {
+    outline: 3px solid rgba(255, 128, 0, 0.35);
+    outline-offset: 2px;
+}
+
+.ballot-primary:disabled {
+    background-color: #aaa;
+    cursor: not-allowed;
+}
+
+/* Confirmation et validation */
+.ballot-summary, .ballot-info {
+    background-color: #7c97ce43;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 15px 0;
+}
+
+.ballot-summary-caption {
+    font-size: 13px;
+    margin-top: 0;
+}
+
+.ballot-info, .ballot-warning {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.ballot-final {
+    text-align: center;
+}
+
+.ballot-final-symbol {
+    display: block;
+    font-size: 40px;
+    color: #0b214d;
+}
+
+.ballot-warning {
+    background-color: #fff3cd;
+    border-left: 4px solid #ff8000;
+    padding: 12px;
+    margin-top: 20px;
+    text-align: left;
+}
+
+.ballot-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+/* Adaptation aux petits écrans */
+@media (max-width: 400px) {
+    .ballot-stepper li {
+        font-size: 10px;
+        overflow-wrap: anywhere;
+    }
+
+    .ballot-step-number {
+        width: 27px;
+        height: 27px;
+        line-height: 27px;
+    }
+}
+
+/* Choix du scrutin */
+.ballot-view[hidden] {
+    display: none;
+}
+
+#scrutins-title {
+    font-size: 21px;
+    margin: 25px 0 8px;
+}
+
+.ballot-intro, .ballot-demo-note {
+    color: #6e7388;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.scrutin-list {
+    margin-top: 20px;
+}
+
+.scrutin-card {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 16px 45px 16px 14px;
+    margin-bottom: 12px;
+    border: 1px solid #e3e7ee;
+    border-radius: 10px;
+    background-color: white;
+    color: #0b214d;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+
+.scrutin-card:hover, .scrutin-card:focus-visible {
+    border-color: #ff8000;
+    background-color: #fff4e9;
+}
+
+.scrutin-name {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* Masquer les écrans non affichés */
+.ballot-view[hidden],
+.ballot-panel[hidden] {
+    display: none;
+}
+
+.scrutin-detail {
+    display: block;
+    margin-top: 8px;
+    font-size: 13px;
+    color: #0b214d;
+}
+
+.scrutin-detail i {
+    color: #0b214d;
+    margin-right: 5px;
+}
+
+.scrutin-arrow {
+    position: absolute;
+    top: 50%;
+    right: 13px;
+    transform: translateY(-50%);
+    background-color: white;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    line-height: 25px;
+    text-align: center;
+    color: #0c4fd4;
+    font-size: 25px;
+}
+
+.ballot-return {
+    margin-top: 18px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: #0c4fd4;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Page du code temporaire */
+.totp-page {
+  font-family: Arial, sans-serif;
+  background-color: #eaf2f8;
+  margin: 0;
+  padding: 68px 15px 0;
+  color: #333;
+}
+
+/* Carte principale */
+.vote-container {
+  background-color: white;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Titres */
+.totp-page h1 {
+  color: #174a7e;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.totp-page h2 {
+  color: #2874a6;
+  text-align: center;
+  font-size: 20px;
+  margin-bottom: 25px;
+}
+
+.totp-page h3 {
+  color: #174a7e;
+}
+
+/* Séparateurs */
+.totp-page hr {
+  border: none;
+  border-top: 1px solid #ddd;
+  margin: 25px 0;
+}
+
+/* Code temporaire */
+.totp-page #code {
+  background-color: #f0f6ff;
+  color: #174a7e;
+  font-size: 36px;
+  font-weight: bold;
+  text-align: center;
+  letter-spacing: 6px;
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 8px;
+}
+
+/* Bouton Copier */
+.totp-page #copyButton {
+  display: block;
+  margin: 15px auto;
+  padding: 12px 25px;
+  background-color: #1769aa;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.totp-page #copyButton:hover {
+  background-color: #104d80;
+}
+
+.totp-page #copyButton:disabled {
+  background-color: #888;
+  cursor: not-allowed;
+}
+
+/* Compte à rebours */
+.totp-page #timer {
+  text-align: center;
+  font-weight: bold;
+  color: #c0392b;
+  font-size: 18px;
+}
+
+/* Étapes du vote */
+.totp-page ol {
+  line-height: 1.9;
+  padding-left: 25px;
+}
+
+/* Note de sécurité */
+.totp-page .info-securite {
+  background-color: #fff3cd;
+  border-left: 5px solid #e0a800;
+  padding: 15px;
+  margin-top: 25px;
+  border-radius: 5px;
+}
+
+.totp-page .info-securite p {
+  margin-bottom: 0;
+}
+
+/* Adaptation aux petits écrans */
+@media (max-width: 480px) {
+  .totp-page .vote-container {
+    padding: 20px;
+  }
+
+  .totp-page #code {
+    font-size: 28px;
+    letter-spacing: 4px;
+  }
+}
+
+.containerhome,
+.containerlogin,
+.RGPDcontainer,
+.organisationcontainer,
+.resultscontainer {
+    width: 100%;
+    flex: 1 0 auto;
+}
+
+.containerhome {
+    max-width: 680px;
+    padding-top: 18px;
+}
+
+.containerlogin {
+    max-width: 760px;
+    padding: 24px;
+}
+
+.RGPDcontainer,
+.organisationcontainer {
+    max-width: 960px;
+    padding: 24px;
+    text-align: left;
+}
+
+.navigation-page {
+    width: 100%;
+    max-width: 760px;
+    flex: 1 0 auto;
+    margin: 0 auto;
+    padding: 24px;
+    color: #0b214d;
+}
+
+.dashboard-welcome,
+.dashboard-howto {
+    padding: 24px;
+    border: 1px solid #e0e6ee;
+    border-radius: 14px;
+    background: #ffffff;
+}
+
+.dashboard-welcome {
+    background: #f2f8fb;
+}
+
+.dashboard-eyebrow {
+    margin: 0 0 8px;
+    color: #566984;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.dashboard-welcome h1 {
+    margin: 0 0 10px;
+    color: #0b214d;
+    font-size: clamp(1.7rem, 5vw, 2.3rem);
+}
+
+.dashboard-welcome > p:not(.dashboard-eyebrow),
+.dashboard-help {
+    color: #566984;
+    line-height: 1.6;
+}
+
+.dashboard-primary {
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 12px;
+    padding: 10px 18px;
+    border-radius: 9px;
+    background: #ff8000;
+    color: #ffffff;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+}
+
+.dashboard-primary:hover,
+.dashboard-primary:focus-visible {
+    background: #e66f00;
+}
+
+.dashboard-howto {
+    margin-top: 18px;
+}
+
+.dashboard-howto h2 {
+    margin: 0 0 16px;
+    color: #0b214d;
+    font-size: 1.3rem;
+}
+
+.dashboard-howto ol {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding-left: 24px;
+}
+
+.dashboard-howto li {
+    padding-left: 4px;
+}
+
+.dashboard-howto li strong,
+.dashboard-howto li span {
+    display: block;
+}
+
+.dashboard-howto li span {
+    margin-top: 4px;
+    color: #566984;
+    line-height: 1.5;
+}
+
+.dashboard-help {
+    margin: 18px 4px 0;
+    font-size: 0.95rem;
+}
+
+.site-footer {
+    width: 100%;
+    margin-top: auto;
+    padding: 18px 12px;
+    border-top: 1px solid #dce3eb;
+    text-align: center;
+}
+
+.site-footer a {
+    color: #0c4fd4;
+    font-size: 14px;
+}
+
+.totp-page .vote-container {
+    width: 100%;
+    flex: 1 0 auto;
+}
+
+@media (min-width: 768px) {
+    .sidemenu {
+        width: 340px;
+        max-width: 30vw;
+    }
+
+    .site-footer {
+        margin-left: auto;
+        margin-right: auto;
+        max-width: 960px;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .containerlogin,
+    .RGPDcontainer,
+    .organisationcontainer,
+    .navigation-page {
+        padding: 18px 8px;
+    }
+
+    .dates {
+        flex-wrap: wrap;
+    }
+
+    .dates input {
+        width: 100%;
+    }
+
+    .electeurs-toolbar {
+        flex-wrap: wrap;
+    }
+
+    .totp-page {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+}
+
+.scrutin-form {
+    gap: 0;
+}
+
+.scrutin-form h4 {
+    margin: 22px 0 10px;
+    color: #17234f;
+    font-size: 1rem;
+}
+
+.scrutin-form label {
+    display: block;
+    margin-bottom: 7px;
+    color: #334155;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.scrutin-form input,
+.scrutin-form select,
+.scrutin-form textarea {
+    width: 100%;
+    min-height: 48px;
+    margin: 0 0 6px;
+    padding: 11px 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #17234f;
+    font: inherit;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.scrutin-form input:hover,
+.scrutin-form select:hover,
+.scrutin-form textarea:hover {
+    border-color: #94a3b8;
+}
+
+.scrutin-form input:focus-visible,
+.scrutin-form select:focus-visible,
+.scrutin-form textarea:focus-visible {
+    border-color: #ff8000;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255, 128, 0, 0.2);
+}
+
+.scrutin-form .dates {
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.scrutin-form .dates > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.scrutin-form .dates input {
+    width: 100%;
+}
+
+.scrutin-form select[multiple] {
+    min-height: 150px;
+    padding: 8px;
+}
+
+.scrutin-form select[multiple] option {
+    padding: 8px;
+    border-radius: 6px;
+}
+
+.scrutin-form .obligatoire {
+    color: #b42318;
+}
+
+.scrutin-form-page .erreur {
+    padding: 12px 14px;
+    border: 1px solid #f3c7c4;
+    border-radius: 9px;
+    background: #fff1f0;
+    color: #912018;
+}
+
+.scrutin-form-page .btnsave {
+    width: auto;
+    min-width: 160px;
+    min-height: 46px;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.scrutin-form-page .btnsave:hover {
+    background-color: #e66f00;
+    transform: translateY(-1px);
+}
+
+.scrutin-form-page .btnsave:focus-visible {
+    outline: 3px solid rgba(255, 128, 0, 0.35);
+    outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+    .scrutin-form-page .scrutin-form-heading {
+        align-items: flex-start;
+        flex-direction: column-reverse;
+        gap: 12px;
+    }
+
+    .scrutin-form-page .btnsave {
+        width: 100%;
+    }
 }

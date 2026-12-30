@@ -9,6 +9,7 @@
         <script type="module" src="{{ url_for('static', filename='verifier_recu.js') }}"></script>
     </head>
     <body>
+        {% include "partials/sidenav.html" %}
         <div class="containerlogin">
             <div class="topbar">
                 <a class="backbtn" href="{{ url_for('main.homepage') }}">← Accueil</a>
@@ -42,5 +43,6 @@
                 <p>La vérification se fait sur votre téléphone : la page télécharge l'urne entière, publique et chiffrée, et y cherche votre reçu. Votre reçu n'est jamais envoyé au serveur.</p>
             </div>
         </div>
+        {% include "partials/site_footer.html" %}
     </body>
 </html>
